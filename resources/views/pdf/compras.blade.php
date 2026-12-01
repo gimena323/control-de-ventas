@@ -317,7 +317,7 @@
 
     <!-- MARCA DE AGUA DE FONDO CON ROPA BOUTIQUE DIFUMINADA -->
     <div class="watermark-clothes">
-        <img src="{{ public_path('images/pdf-clothes-watermark.png') }}" alt="Fondo Ropa">
+        <img src="{{ public_path('images/pdf-clothes-watermark.jpg') }}" alt="Fondo Ropa">
     </div>
 
     <!-- ENCABEZADO BOUTIQUE -->
@@ -327,7 +327,7 @@
                 <table class="brand-inner">
                     <tr>
                         <td class="brand-logo-cell">
-                            <img src="{{ public_path('images/pdf-header-logo.png') }}" alt="Emma Fashion">
+                            <img src="{{ public_path('images/pdf-header-logo.jpg') }}" alt="Emma Fashion">
                         </td>
                         <td class="brand-info-cell">
                             <div class="brand-name">EMMA FASHION</div>
