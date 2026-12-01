@@ -441,10 +441,10 @@ function submitDeleteProduct() {
             >
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="border-b bg-muted/50 text-left">
-                            <th class="px-4 py-3 font-medium">#</th>
-                            <th class="px-4 py-3 font-medium">Nombre</th>
-                            <th class="px-4 py-3 text-right font-medium">
+                        <tr class="border-b border-fuchsia-200 bg-white/80 text-left text-slate-900">
+                            <th class="px-4 py-3 font-bold text-slate-900">#</th>
+                            <th class="px-4 py-3 font-bold text-slate-900">Nombre</th>
+                            <th class="px-4 py-3 text-right font-bold text-slate-900">
                                 Acciones
                             </th>
                         </tr>
@@ -453,12 +453,12 @@ function submitDeleteProduct() {
                         <tr
                             v-for="(cat, index) in categorias"
                             :key="cat.id"
-                            class="border-b transition-colors last:border-0 hover:bg-muted/30"
+                            class="border-b border-fuchsia-100 transition-colors last:border-0 odd:bg-white/85 even:bg-pink-50/60 hover:bg-fuchsia-100/70"
                         >
-                            <td class="px-4 py-3 text-xs text-muted-foreground">
+                            <td class="px-4 py-3 text-xs font-bold text-slate-600">
                                 {{ index + 1 }}
                             </td>
-                            <td class="px-4 py-3 font-medium">
+                            <td class="px-4 py-3 text-sm font-bold text-slate-900">
                                 {{ cat.nombre }}
                             </td>
                             <td class="px-4 py-3 text-right">
@@ -517,10 +517,10 @@ function submitDeleteProduct() {
             >
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="border-b bg-muted/50 text-left">
-                            <th class="px-4 py-3 font-medium">#</th>
-                            <th class="px-4 py-3 font-medium">Nombre</th>
-                            <th class="px-4 py-3 text-right font-medium">
+                        <tr class="border-b border-fuchsia-200 bg-white/80 text-left text-slate-900">
+                            <th class="px-4 py-3 font-bold text-slate-900">#</th>
+                            <th class="px-4 py-3 font-bold text-slate-900">Nombre</th>
+                            <th class="px-4 py-3 text-right font-bold text-slate-900">
                                 Acciones
                             </th>
                         </tr>
@@ -529,12 +529,12 @@ function submitDeleteProduct() {
                         <tr
                             v-for="(marca, index) in marcas"
                             :key="marca.id"
-                            class="border-b transition-colors last:border-0 hover:bg-muted/30"
+                            class="border-b border-fuchsia-100 transition-colors last:border-0 odd:bg-white/85 even:bg-pink-50/60 hover:bg-fuchsia-100/70"
                         >
-                            <td class="px-4 py-3 text-xs text-muted-foreground">
+                            <td class="px-4 py-3 text-xs font-bold text-slate-600">
                                 {{ index + 1 }}
                             </td>
-                            <td class="px-4 py-3 font-medium">
+                            <td class="px-4 py-3 text-sm font-bold text-slate-900">
                                 {{ marca.nombre }}
                             </td>
                             <td class="px-4 py-3 text-right">
@@ -591,10 +591,10 @@ function submitDeleteProduct() {
             >
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="border-b bg-muted/50 text-left">
-                            <th class="px-4 py-3 font-medium">#</th>
-                            <th class="px-4 py-3 font-medium">Nombre</th>
-                            <th class="px-4 py-3 text-right font-medium">
+                        <tr class="border-b border-fuchsia-200 bg-white/80 text-left text-slate-900">
+                            <th class="px-4 py-3 font-bold text-slate-900">#</th>
+                            <th class="px-4 py-3 font-bold text-slate-900">Nombre</th>
+                            <th class="px-4 py-3 text-right font-bold text-slate-900">
                                 Acciones
                             </th>
                         </tr>
@@ -603,12 +603,12 @@ function submitDeleteProduct() {
                         <tr
                             v-for="(talla, index) in tallas"
                             :key="talla.id"
-                            class="border-b transition-colors last:border-0 hover:bg-muted/30"
+                            class="border-b border-fuchsia-100 transition-colors last:border-0 odd:bg-white/85 even:bg-pink-50/60 hover:bg-fuchsia-100/70"
                         >
-                            <td class="px-4 py-3 text-xs text-muted-foreground">
+                            <td class="px-4 py-3 text-xs font-bold text-slate-600">
                                 {{ index + 1 }}
                             </td>
-                            <td class="px-4 py-3 font-medium">
+                            <td class="px-4 py-3 text-sm font-bold text-slate-900">
                                 {{ talla.nombre }}
                             </td>
                             <td class="px-4 py-3 text-right">
@@ -667,11 +667,11 @@ function submitDeleteProduct() {
             >
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="border-b bg-muted/50 text-left">
-                            <th class="px-4 py-3 font-medium">#</th>
-                            <th class="px-4 py-3 font-medium">Color</th>
-                            <th class="px-4 py-3 font-medium">Nombre</th>
-                            <th class="px-4 py-3 text-right font-medium">
+                        <tr class="border-b border-fuchsia-200 bg-white/80 text-left text-slate-900">
+                            <th class="px-4 py-3 font-bold text-slate-900">#</th>
+                            <th class="px-4 py-3 font-bold text-slate-900">Color</th>
+                            <th class="px-4 py-3 font-bold text-slate-900">Nombre</th>
+                            <th class="px-4 py-3 text-right font-bold text-slate-900">
                                 Acciones
                             </th>
                         </tr>
@@ -680,20 +680,20 @@ function submitDeleteProduct() {
                         <tr
                             v-for="(color, index) in colores"
                             :key="color.id"
-                            class="border-b transition-colors last:border-0 hover:bg-muted/30"
+                            class="border-b border-fuchsia-100 transition-colors last:border-0 odd:bg-white/85 even:bg-pink-50/60 hover:bg-fuchsia-100/70"
                         >
-                            <td class="px-4 py-3 text-xs text-muted-foreground">
+                            <td class="px-4 py-3 text-xs font-bold text-slate-600">
                                 {{ index + 1 }}
                             </td>
                             <td class="px-4 py-3">
                                 <span
-                                    class="inline-block h-5 w-5 rounded-full border shadow-sm"
+                                    class="inline-block h-5 w-5 rounded-full border border-slate-300 shadow-sm"
                                     :style="{
                                         backgroundColor: color.codigo_hex,
                                     }"
                                 />
                             </td>
-                            <td class="px-4 py-3 font-medium">
+                            <td class="px-4 py-3 text-sm font-bold text-slate-900">
                                 {{ color.nombre }}
                             </td>
                             <td class="px-4 py-3 text-right">
@@ -768,16 +768,16 @@ function submitDeleteProduct() {
             >
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="border-b bg-muted/50 text-left">
-                            <th class="px-4 py-3 font-medium">Imagen</th>
-                            <th class="px-4 py-3 font-medium">Nombre</th>
-                            <th class="px-4 py-3 font-medium">Categoría</th>
-                            <th class="px-4 py-3 font-medium">Marca</th>
-                            <th class="px-4 py-3 font-medium">Género</th>
-                            <th class="px-4 py-3 font-medium">Precio</th>
-                            <th class="px-4 py-3 font-medium">Stock</th>
-                            <th class="px-4 py-3 font-medium">Estado</th>
-                            <th class="px-4 py-3 text-right font-medium">
+                        <tr class="border-b border-fuchsia-200 bg-white/80 text-left text-slate-700">
+                            <th class="px-4 py-3 font-semibold text-slate-700">Imagen</th>
+                            <th class="px-4 py-3 font-semibold text-slate-700">Nombre</th>
+                            <th class="px-4 py-3 font-semibold text-slate-700">Categoría</th>
+                            <th class="px-4 py-3 font-semibold text-slate-700">Marca</th>
+                            <th class="px-4 py-3 font-semibold text-slate-700">Género</th>
+                            <th class="px-4 py-3 font-semibold text-slate-700">Precio</th>
+                            <th class="px-4 py-3 font-semibold text-slate-700">Stock</th>
+                            <th class="px-4 py-3 font-semibold text-slate-700">Estado</th>
+                            <th class="px-4 py-3 text-right font-semibold text-slate-700">
                                 Acciones
                             </th>
                         </tr>
@@ -786,7 +786,7 @@ function submitDeleteProduct() {
                         <tr
                             v-for="producto in productos"
                             :key="producto.id"
-                            class="border-b transition-colors last:border-0 hover:bg-muted/30"
+                            class="border-b border-fuchsia-100 transition-colors last:border-0 odd:bg-white/85 even:bg-pink-50/60 hover:bg-fuchsia-100/70"
                         >
                             <td class="px-4 py-3">
                                 <div
@@ -804,19 +804,19 @@ function submitDeleteProduct() {
                                     />
                                 </div>
                             </td>
-                            <td class="px-4 py-3 font-medium">
+                            <td class="px-4 py-3 text-sm font-medium text-slate-800">
                                 {{ producto.nombre }}
                             </td>
                             <td class="px-4 py-3">
-                                <Badge variant="outline" class="text-xs">
+                                <Badge class="border border-fuchsia-200/80 bg-fuchsia-100/80 px-2.5 py-0.5 text-xs font-medium text-fuchsia-800 shadow-none">
                                     {{ producto.categoria?.nombre }}
                                 </Badge>
                             </td>
-                            <td class="px-4 py-3 text-xs">
+                            <td class="px-4 py-3 text-sm font-normal text-slate-700">
                                 {{ producto.marca?.nombre }}
                             </td>
                             <td class="px-4 py-3">
-                                <Badge variant="outline" class="text-xs">
+                                <Badge class="border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-700 shadow-none">
                                     {{
                                         producto.genero === 'femenino'
                                             ? 'Femenino'
@@ -824,20 +824,22 @@ function submitDeleteProduct() {
                                     }}
                                 </Badge>
                             </td>
-                            <td class="px-4 py-3 font-medium">
+                            <td class="px-4 py-3 text-sm font-semibold text-slate-800">
                                 {{ parseFloat(producto.precio_venta) }} Bs
                             </td>
-                            <td class="px-4 py-3 text-xs">
-                                {{ producto.inventario?.stock_actual ?? 0 }}
+                            <td class="px-4 py-3">
+                                <Badge class="border border-violet-200 bg-violet-100/80 px-2.5 py-0.5 text-xs font-semibold text-violet-900 shadow-none">
+                                    {{ producto.inventario?.stock_actual ?? 0 }}
+                                </Badge>
                             </td>
                             <td class="px-4 py-3">
                                 <Badge
-                                    :variant="
+                                    :class="
                                         producto.estado === 'activo'
-                                            ? 'default'
-                                            : 'secondary'
+                                            ? 'bg-pink-600 text-white'
+                                            : 'bg-slate-200 text-slate-700'
                                     "
-                                    class="text-xs"
+                                    class="px-2.5 py-0.5 text-xs font-medium shadow-none"
                                 >
                                     {{
                                         producto.estado === 'activo'

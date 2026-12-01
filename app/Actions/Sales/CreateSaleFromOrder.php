@@ -73,7 +73,7 @@ class CreateSaleFromOrder
                 'venta',
                 $venta->id,
                 $pedido->user_id,
-                "Venta automática #{$venta->numero_venta} del pedido #{$pedido->numero}",
+                "Venta #{$venta->id} del pedido #{$pedido->numero}",
             );
 
             if ($variante) {

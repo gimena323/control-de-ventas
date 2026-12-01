@@ -102,10 +102,10 @@ function getEstadoBadgeClass(estado: string): string {
                         </div>
                         <div>
                             <h3 class="text-lg font-semibold">
-                                {{ venta.numero_venta }}
+                                Venta #{{ venta.id }}
                             </h3>
                             <p class="text-sm text-muted-foreground">
-                                Venta #{{ venta.id }}
+                                Fecha: {{ formatDate(venta.fecha) }}
                             </p>
                         </div>
                         <Badge
@@ -136,7 +136,7 @@ function getEstadoBadgeClass(estado: string): string {
                                 >N° de Venta</Label
                             >
                             <p class="font-mono text-sm font-medium">
-                                {{ venta.numero_venta }}
+                                #{{ venta.id }}
                             </p>
                         </div>
                     </div>

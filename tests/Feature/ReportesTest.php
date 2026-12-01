@@ -70,6 +70,11 @@ test('agrupa los productos repetidos en el resumen del reporte de ventas', funct
         ->assertOk()
         ->assertInertia(fn ($page) => $page
             ->has('reporte.detalles', 2)
+            ->has('reporte.detalles_agrupados', 1)
+            ->where('reporte.detalles_agrupados.0.cantidad', 3)
+            ->where('reporte.detalles_agrupados.0.subtotal', 150)
+            ->where('reporte.detalles_agrupados.0.show_party', true)
+            ->where('reporte.detalles_agrupados.0.party_rowspan', 1)
             ->has('reporte.resumen_producto', 1)
             ->where('reporte.resumen_producto.0.descripcion', 'Blusa Rosa')
             ->where('reporte.resumen_producto.0.cantidad', 3)

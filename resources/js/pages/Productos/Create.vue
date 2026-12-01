@@ -19,7 +19,7 @@ import {
     X,
 } from 'lucide-vue-next';
 import type { AcceptableValue } from 'reka-ui';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import {
     index,
     store,
@@ -36,7 +36,11 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { detectDominantHex, findClosestColorId } from '@/lib/colorDetection';
+import {
+    detectDominantHex,
+    findClosestColorId,
+    matchImageColorsOneToOne,
+} from '@/lib/colorDetection';
 import type { Categoria, Color, Marca, Talla } from '@/types';
 
 type Props = {
@@ -71,13 +75,41 @@ const form = useForm({
     genero: 'femenino',
 });
 
-const imagePreviews = ref<{ name: string; url: string }[]>([]);
+function applyAutoDetectedColors() {
+    if (selectedColors.value.length === 0) {
+        return;
+    }
+
+    const matched = matchImageColorsOneToOne(
+        imagePreviews.value.map((preview) => preview.detectedHex),
+        selectedColors.value,
+    );
+
+    imagePreviews.value.forEach((preview, idx) => {
+        if (!preview.manual) {
+            preview.color_id = matched[idx] ?? null;
+        }
+    });
+}
+
+const imagePreviews = ref<
+    {
+        name: string;
+        url: string;
+        color_id: number | null;
+        detectedHex: string | null;
+        manual?: boolean;
+    }[]
+>([]);
+const selectedColors = computed(() =>
+    props.colores.filter((color) => form.colores.includes(color.id)),
+);
 const selectedName = <T extends { id: number; nombre: string }>(
     items: T[],
     id: string,
 ) => items.find((item) => String(item.id) === id)?.nombre;
 
-function handleImageUpload(event: Event) {
+async function handleImageUpload(event: Event) {
     const target = event.target as HTMLInputElement;
     const files = Array.from(target.files ?? []).slice(
         0,
@@ -86,14 +118,40 @@ function handleImageUpload(event: Event) {
 
     for (const file of files) {
         form.imagenes.push(file);
-        imagePreviews.value.push({
-            name: file.name,
-            url: URL.createObjectURL(file),
-        });
+        const previewIdx =
+            imagePreviews.value.push({
+                name: file.name,
+                url: URL.createObjectURL(file),
+                color_id: null,
+                detectedHex: null,
+                manual: false,
+            }) - 1;
+
+        imagePreviews.value[previewIdx].detectedHex =
+            await detectDominantHex(file);
     }
 
+    applyAutoDetectedColors();
     target.value = '';
 }
+
+watch(
+    () => form.colores,
+    () => {
+        for (const preview of imagePreviews.value) {
+            if (
+                preview.color_id !== null &&
+                !form.colores.includes(preview.color_id)
+            ) {
+                preview.manual = false;
+                preview.color_id = null;
+            }
+        }
+
+        applyAutoDetectedColors();
+    },
+    { deep: true },
+);
 
 function removeImage(index: number) {
     URL.revokeObjectURL(imagePreviews.value[index].url);
@@ -110,13 +168,22 @@ function onMarcaChange(value: AcceptableValue) {
 }
 
 async function submit() {
-    const coloresDisponibles = props.colores.filter((color) =>
-        form.colores.includes(color.id),
-    );
+    const coloresDisponibles = selectedColors.value;
 
     form.imagenes_colores = await Promise.all(
-        form.imagenes.map(async (file) => {
-            const hex = await detectDominantHex(file);
+        form.imagenes.map(async (file, idx) => {
+            const manualColorId = imagePreviews.value[idx]?.color_id ?? null;
+
+            if (
+                manualColorId !== null &&
+                form.colores.includes(manualColorId)
+            ) {
+                return manualColorId;
+            }
+
+            const hex =
+                imagePreviews.value[idx]?.detectedHex ??
+                (await detectDominantHex(file));
 
             if (!hex) {
                 return null;
@@ -157,32 +224,37 @@ async function submit() {
             class="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/75 shadow-[0_18px_50px_-28px_rgba(126,34,206,0.45)] backdrop-blur"
         >
             <div
-                class="absolute inset-y-0 right-0 hidden w-[48%] bg-[url('/images/dashboard-boutique-hero.png')] bg-cover bg-right lg:block"
+                class="absolute inset-0 bg-[url('/images/dashboard-boutique-hero.png')] bg-cover bg-center"
             ></div>
             <div
-                class="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/15"
+                class="absolute inset-0 bg-gradient-to-r from-white/45 via-white/20 to-white/10"
             ></div>
             <div
-                class="relative flex min-h-40 items-center justify-between gap-5 px-5 py-6 sm:px-8 lg:min-h-48 lg:max-w-[68%]"
+                class="absolute inset-0 bg-gradient-to-t from-rose-950/10 via-transparent to-white/5"
+            ></div>
+            <div
+                class="relative flex min-h-[144px] items-center justify-between gap-4 px-5 py-4 sm:min-h-[160px] sm:px-7 sm:py-5 lg:max-w-[68%]"
             >
-                <div class="flex items-center gap-4 sm:gap-5">
+                <div class="flex items-center gap-4">
                     <span
-                        class="flex size-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-fuchsia-700 text-white shadow-xl shadow-pink-200 sm:size-20"
+                        class="flex size-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-fuchsia-700 text-white shadow-xl shadow-pink-200 sm:size-[76px]"
                     >
-                        <Shirt class="size-8 sm:size-10" />
+                        <Shirt class="size-7 sm:size-8" />
                     </span>
                     <div>
                         <span
-                            class="mb-2 inline-flex items-center gap-1 rounded-full bg-pink-50 px-3 py-1 text-[11px] font-bold tracking-wider text-pink-600 uppercase"
+                            class="mb-1.5 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-pink-600 uppercase shadow-sm"
                         >
-                            <Sparkles class="size-3.5" /> Nueva colección
+                            <Sparkles class="size-3" /> Nueva colección
                         </span>
                         <h1
-                            class="text-2xl font-black tracking-tight text-slate-900 sm:text-4xl"
+                            class="text-2xl font-black tracking-tight text-slate-950 drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)] sm:text-[26px]"
                         >
                             Crear Nueva Prenda
                         </h1>
-                        <p class="mt-1 text-sm text-slate-600 sm:text-base">
+                        <p
+                            class="mt-1 text-sm font-medium text-slate-800 drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)]"
+                        >
                             Agrega una nueva prenda al inventario.
                         </p>
                     </div>
@@ -449,26 +521,48 @@ async function submit() {
                             <div
                                 v-for="(preview, index) in imagePreviews"
                                 :key="preview.url"
-                                class="group relative aspect-square overflow-hidden rounded-lg border bg-muted"
+                                class="flex flex-col gap-1.5"
                             >
-                                <img
-                                    :src="preview.url"
-                                    :alt="`Vista previa ${index + 1}`"
-                                    class="h-full w-full object-cover"
-                                />
-                                <span
-                                    v-if="index === 0"
-                                    class="absolute bottom-2 left-2 rounded-full bg-fuchsia-600 px-2 py-1 text-[10px] font-semibold text-white"
-                                    >Principal</span
+                                <div
+                                    class="group relative aspect-square overflow-hidden rounded-lg border bg-muted"
                                 >
-                                <button
-                                    type="button"
-                                    class="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-white/95 text-red-500 shadow-sm hover:bg-red-50"
-                                    :aria-label="`Eliminar imagen ${index + 1}`"
-                                    @click="removeImage(index)"
+                                    <img
+                                        :src="preview.url"
+                                        :alt="`Vista previa ${index + 1}`"
+                                        class="h-full w-full object-cover"
+                                    />
+                                    <span
+                                        v-if="index === 0"
+                                        class="absolute bottom-2 left-2 rounded-full bg-fuchsia-600 px-2 py-1 text-[10px] font-semibold text-white"
+                                        >Principal</span
+                                    >
+                                    <button
+                                        type="button"
+                                        class="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-white/95 text-red-500 shadow-sm hover:bg-red-50"
+                                        :aria-label="`Eliminar imagen ${index + 1}`"
+                                        @click="removeImage(index)"
+                                    >
+                                        <X class="h-4 w-4" />
+                                    </button>
+                                </div>
+                                <select
+                                    v-if="selectedColors.length > 0"
+                                    v-model="preview.color_id"
+                                    aria-label="Color de la imagen"
+                                    class="h-8 w-full rounded-lg border border-fuchsia-200 bg-white px-2 text-xs font-medium text-slate-700 focus:border-fuchsia-500 focus:outline-none"
+                                    @change="preview.manual = true"
                                 >
-                                    <X class="h-4 w-4" />
-                                </button>
+                                    <option :value="null">
+                                        Detectar automático
+                                    </option>
+                                    <option
+                                        v-for="color in selectedColors"
+                                        :key="color.id"
+                                        :value="color.id"
+                                    >
+                                        {{ color.nombre }}
+                                    </option>
+                                </select>
                             </div>
                         </div>
                         <InputError :message="form.errors.imagenes" />

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 import { FileDown, ShoppingCart, TrendingUp } from 'lucide-vue-next';
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import ManagementHero from '@/components/ManagementHero.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -148,6 +148,65 @@ function formatCurrency(value: string | number): string {
     }).format(num);
 }
 
+function formatDate(date: string | Date | null): string {
+    if (!date) {
+        return '---';
+    }
+
+    const d = new Date(date);
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    const month = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const year = d.getUTCFullYear();
+
+    return `${day}-${month}-${year}`;
+}
+
+type DetalleAgrupado = DetalleReporte & {
+    showCliente: boolean;
+    clienteRowSpan: number;
+};
+
+const detallesAgrupados = computed<DetalleAgrupado[]>(() => {
+    const consolidatedMap = new Map<string, DetalleReporte>();
+
+    for (const detalle of props.reporte.detalles) {
+        const key = `${detalle.venta_id}|${detalle.descripcion}|${detalle.precio_unitario}`;
+        const existing = consolidatedMap.get(key);
+
+        if (existing) {
+            existing.cantidad += Number(detalle.cantidad);
+            existing.subtotal += Number(detalle.subtotal);
+        } else {
+            consolidatedMap.set(key, {
+                ...detalle,
+                cantidad: Number(detalle.cantidad),
+                precio_unitario: Number(detalle.precio_unitario),
+                subtotal: Number(detalle.subtotal),
+            });
+        }
+    }
+
+    const byCliente = new Map<string, DetalleReporte[]>();
+    for (const item of consolidatedMap.values()) {
+        const group = byCliente.get(item.cliente) ?? [];
+        group.push(item);
+        byCliente.set(item.cliente, group);
+    }
+
+    const result: DetalleAgrupado[] = [];
+    for (const items of byCliente.values()) {
+        items.forEach((item, idx) => {
+            result.push({
+                ...item,
+                showCliente: idx === 0,
+                clienteRowSpan: items.length,
+            });
+        });
+    }
+
+    return result;
+});
+
 function getUserName(user: User): string {
     if (user.name) {
         return user.name;
@@ -285,82 +344,88 @@ function getUserName(user: User): string {
             class="overflow-hidden rounded-2xl border border-fuchsia-100 bg-white/90 shadow-sm"
         >
             <div class="border-b px-4 py-3">
-                <h3 class="text-sm font-semibold">
-                    Detalle de Productos Vendidos
+                <h3 class="text-sm font-semibold text-slate-800">
+                    Detalle Completo de Productos Vendidos
                 </h3>
             </div>
 
-            <div v-if="reporte.resumen_producto.length > 0">
+            <div v-if="detallesAgrupados.length > 0">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-xs">
+                    <table class="w-full text-sm">
                         <thead>
-                            <tr class="border-b bg-muted/50 text-left">
-                                <th class="px-2 py-2 font-medium">Nro</th>
-                                <th class="px-2 py-2 font-medium">
+                            <tr class="border-b border-fuchsia-200 bg-white/80 text-left text-slate-700">
+                                <th class="px-4 py-3 text-center font-semibold text-slate-700">Nro</th>
+                                <th class="px-4 py-3 font-semibold text-slate-700">Fecha</th>
+                                <th class="px-4 py-3 font-semibold text-slate-700">Cliente</th>
+                                <th class="px-4 py-3 font-semibold text-slate-700">Categoría</th>
+                                <th class="px-4 py-3 font-semibold text-slate-700">Marca</th>
+                                <th class="px-4 py-3 font-semibold text-slate-700">Género</th>
+                                <th class="px-4 py-3 font-semibold text-slate-700">
                                     Descripción
                                 </th>
-                                <th class="px-2 py-2 font-medium">Categoría</th>
-                                <th class="px-2 py-2 font-medium">Marca</th>
-                                <th class="px-2 py-2 font-medium">Género</th>
-                                <th class="px-2 py-2 text-center font-medium">
-                                    Cant.
+                                <th class="px-4 py-3 text-center font-semibold text-slate-700">
+                                    Cantidad
                                 </th>
-                                <th class="px-2 py-2 text-center font-medium">
-                                    Stock
+                                <th class="px-4 py-3 text-right font-semibold text-slate-700">
+                                    P. Unitario
                                 </th>
-                                <th class="px-2 py-2 text-right font-medium">
-                                    P. Unit.
-                                </th>
-                                <th class="px-2 py-2 text-right font-medium">
+                                <th class="px-4 py-3 text-right font-semibold text-slate-700">
                                     Subtotal
                                 </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr
-                                v-for="(
-                                    producto, index
-                                ) in reporte.resumen_producto"
-                                :key="producto.descripcion"
-                                class="border-b transition-colors last:border-0 hover:bg-muted/30"
+                                v-for="(detalle, index) in detallesAgrupados"
+                                :key="`${detalle.venta_id}-${detalle.descripcion}-${index}`"
+                                class="border-b border-fuchsia-100 transition-colors last:border-0 odd:bg-white/85 even:bg-pink-50/60 hover:bg-fuchsia-100/70"
                             >
-                                <td class="px-2 py-2 text-center">
+                                <td class="px-4 py-3 text-center text-xs font-medium text-slate-500">
                                     {{ index + 1 }}
                                 </td>
+                                <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600">
+                                    {{ formatDate(detalle.fecha) }}
+                                </td>
                                 <td
-                                    class="max-w-[240px] truncate px-2 py-2 font-medium"
-                                    :title="producto.descripcion"
+                                    v-if="detalle.showCliente"
+                                    :rowspan="detalle.clienteRowSpan"
+                                    class="border-x border-fuchsia-100/80 bg-white/95 px-4 py-3 align-middle text-sm font-medium text-slate-800"
                                 >
-                                    {{ producto.descripcion }}
+                                    {{ detalle.cliente }}
                                 </td>
-                                <td class="px-2 py-2">
-                                    <Badge variant="outline" class="text-[10px]">{{
-                                        producto.categoria
+                                <td class="px-4 py-3">
+                                    <Badge class="border border-fuchsia-200 bg-fuchsia-100/80 px-2.5 py-0.5 text-xs font-medium text-fuchsia-800 shadow-none">{{
+                                        detalle.categoria
                                     }}</Badge>
                                 </td>
-                                <td class="px-2 py-2">{{ producto.marca }}</td>
-                                <td class="px-2 py-2">
-                                    <Badge variant="outline" class="text-[10px]">{{
-                                        producto.genero === 'femenino'
+                                <td class="px-4 py-3 text-sm text-slate-700">
+                                    {{ detalle.marca }}
+                                </td>
+                                <td class="px-4 py-3">
+                                    <Badge class="border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-700 shadow-none">{{
+                                        detalle.genero === 'femenino'
                                             ? 'Femenino'
-                                            : producto.genero === 'masculino'
+                                            : detalle.genero === 'masculino'
                                               ? 'Masculino'
-                                              : producto.genero
+                                              : detalle.genero
                                     }}</Badge>
                                 </td>
-                                <td class="px-2 py-2 text-center font-semibold">
-                                    {{ producto.cantidad }}
+                                <td
+                                    class="max-w-[240px] truncate px-4 py-3 text-sm font-medium text-slate-800"
+                                    :title="detalle.descripcion"
+                                >
+                                    {{ detalle.descripcion }}
                                 </td>
-                                <td class="px-2 py-2 text-center">
-                                    {{ producto.stock }}
+                                <td class="px-4 py-3 text-center text-sm text-slate-800">
+                                    <span class="inline-flex min-w-8 justify-center rounded-full border border-fuchsia-200 bg-fuchsia-100/80 px-2.5 py-0.5 text-xs font-semibold text-fuchsia-800">
+                                        {{ detalle.cantidad }}
+                                    </span>
                                 </td>
-                                <td class="px-2 py-2 text-right">
-                                    {{
-                                        formatCurrency(producto.precio_unitario)
-                                    }}
+                                <td class="px-4 py-3 text-right whitespace-nowrap text-sm text-slate-600">
+                                    {{ formatCurrency(detalle.precio_unitario) }}
                                 </td>
-                                <td class="px-2 py-2 text-right font-medium">
-                                    {{ formatCurrency(producto.subtotal) }}
+                                <td class="px-4 py-3 text-right whitespace-nowrap text-sm font-semibold text-pink-700">
+                                    {{ formatCurrency(detalle.subtotal) }}
                                 </td>
                             </tr>
                         </tbody>
@@ -394,15 +459,15 @@ function getUserName(user: User): string {
             </div>
 
             <div v-if="reporte.resumen_cliente.length > 0">
-                <table class="w-full text-xs">
+                <table class="w-full text-sm">
                     <thead>
-                        <tr class="border-b bg-muted/50 text-left">
-                            <th class="px-2 py-2 font-medium">Nro</th>
-                            <th class="px-2 py-2 font-medium">Cliente</th>
-                            <th class="px-2 py-2 text-center font-medium">
+                        <tr class="border-b border-fuchsia-200 bg-white/80 text-left text-slate-700">
+                            <th class="px-4 py-3 font-semibold text-slate-700">Nro</th>
+                            <th class="px-4 py-3 font-semibold text-slate-700">Cliente</th>
+                            <th class="px-4 py-3 text-center font-semibold text-slate-700">
                                 Total Productos
                             </th>
-                            <th class="px-2 py-2 text-right font-medium">
+                            <th class="px-4 py-3 text-right font-semibold text-slate-700">
                                 Total Venta
                             </th>
                         </tr>
@@ -411,20 +476,20 @@ function getUserName(user: User): string {
                         <tr
                             v-for="(resumen, index) in reporte.resumen_cliente"
                             :key="resumen.cliente"
-                            class="border-b transition-colors last:border-0 hover:bg-muted/30"
+                            class="border-b border-fuchsia-100 transition-colors last:border-0 odd:bg-white/85 even:bg-pink-50/60 hover:bg-fuchsia-100/70"
                         >
-                            <td class="px-2 py-2 text-center">
+                            <td class="px-4 py-3 text-center text-xs font-medium text-slate-500">
                                 {{ index + 1 }}
                             </td>
-                            <td class="px-2 py-2 font-medium">
+                            <td class="px-4 py-3 text-sm font-medium text-slate-800">
                                 {{ resumen.cliente }}
                             </td>
-                            <td class="px-2 py-2 text-center">
-                                <Badge variant="secondary">{{
-                                    resumen.total_productos
-                                }}</Badge>
+                            <td class="px-4 py-3 text-center">
+                                <span class="inline-flex min-w-8 justify-center rounded-full border border-fuchsia-200 bg-fuchsia-100/80 px-2.5 py-0.5 text-xs font-semibold text-fuchsia-800">
+                                    {{ resumen.total_productos }}
+                                </span>
                             </td>
-                            <td class="px-2 py-2 text-right font-bold">
+                            <td class="px-4 py-3 text-right text-sm font-semibold text-pink-700">
                                 {{ formatCurrency(resumen.total_venta) }}
                             </td>
                         </tr>

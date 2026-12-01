@@ -34,9 +34,22 @@
         <link rel="icon" href="/images/icono-emma-fashion-ef.png?v=1" type="image/png">
         <link rel="apple-touch-icon" href="/images/icono-emma-fashion-ef.png?v=1">
 
+        {{-- Metadatos SEO para Google y Redes Sociales --}}
+        <meta name="description" content="Emma Fashion: Tienda de ropa de moda para damas y varones en Eterazama, Bolivia. Explora nuestro catálogo virtual de vestidos, poleras, conjuntos y realiza tus compras con pago QR.">
+        <meta name="keywords" content="Emma Fashion, tienda de ropa, ropa Eterazama, ropa Cochabamba, vestidos, poleras, catálogo online Bolivia, compra ropa QR">
+        <meta name="author" content="Gimena Quinaya Colque - Emma Fashion">
+        <meta name="robots" content="index, follow">
+
+        {{-- Open Graph / WhatsApp / Facebook Preview --}}
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://emmafashion.pcstorepro.tech/">
+        <meta property="og:title" content="Emma Fashion | Tienda de Ropa y Catálogo Online">
+        <meta property="og:description" content="Explora nuestro catálogo en línea de ropa casual, vestidos y prendas de temporada con compras mediante pago por QR.">
+        <meta property="og:image" content="https://emmafashion.pcstorepro.tech/images/icono-emma-fashion-ef.png">
+
         @vite(['resources/css/app.css', 'resources/js/app.ts'])
         <x-inertia::head>
-            <title>{{ config('app.name', 'Laravel') }}</title>
+            <title>{{ config('app.name', 'Emma Fashion') }} | Tienda de Ropa y Catálogo Online</title>
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">

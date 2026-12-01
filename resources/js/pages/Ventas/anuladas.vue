@@ -143,8 +143,8 @@ function getFullName(user: Venta['anulada_por']): string {
                         class="border-b transition-colors last:border-0 hover:bg-muted/30"
                     >
                         <td class="px-4 py-3">
-                            <span class="font-mono text-xs">{{
-                                venta.numero_venta
+                            <span class="font-mono text-xs font-semibold">Venta #{{
+                                venta.id
                             }}</span>
                         </td>
                         <td class="px-4 py-3">

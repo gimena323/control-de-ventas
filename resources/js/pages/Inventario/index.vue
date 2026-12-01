@@ -164,8 +164,7 @@ function sizeStock(item: Inventario, sizeName: string): number {
             <template #icon><Package2 class="h-7 w-7" /></template>
             <div class="flex flex-wrap items-center gap-2">
                 <Button
-                    variant="outline"
-                    class="border-amber-200 text-amber-700 hover:bg-amber-50"
+                    class="border border-amber-300 bg-white/95 font-semibold text-amber-800 shadow-md hover:bg-white"
                     :disabled="inventario.length === 0"
                     @click="openTodosLosMovimientos"
                 >
@@ -195,25 +194,25 @@ function sizeStock(item: Inventario, sizeName: string): number {
         >
             <table class="w-full min-w-[1180px] text-sm">
                 <thead>
-                    <tr class="border-b bg-muted/50 text-left">
-                        <th class="px-4 py-3 font-medium">Imagen</th>
-                        <th class="px-4 py-3 font-medium">Producto</th>
-                        <th class="px-4 py-3 font-medium">Categoría</th>
-                        <th class="px-4 py-3 font-medium">Marca</th>
-                        <th class="px-4 py-3 font-medium">Género</th>
-                        <th class="px-4 py-3 font-medium">Talla</th>
-                        <th class="px-4 py-3 text-center font-medium">Stock</th>
-                        <th class="px-4 py-3 font-medium">Color</th>
-                        <th class="px-4 py-3 text-center font-medium">
+                    <tr class="border-b border-fuchsia-200 bg-white/80 text-left text-slate-700">
+                        <th class="px-4 py-3 font-semibold text-slate-700">Imagen</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Producto</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Categoría</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Marca</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Género</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Talla</th>
+                        <th class="px-4 py-3 text-center font-semibold text-slate-700">Stock</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Color</th>
+                        <th class="px-4 py-3 text-center font-semibold text-slate-700">
                             Entradas
                         </th>
-                        <th class="px-4 py-3 text-center font-medium">
+                        <th class="px-4 py-3 text-center font-semibold text-slate-700">
                             Salidas
                         </th>
-                        <th class="px-4 py-3 text-center font-medium">
+                        <th class="px-4 py-3 text-center font-semibold text-slate-700">
                             Stock total
                         </th>
-                        <th class="px-4 py-3 text-center font-medium">
+                        <th class="px-4 py-3 text-center font-semibold text-slate-700">
                             Estado
                         </th>
                     </tr>
@@ -222,7 +221,7 @@ function sizeStock(item: Inventario, sizeName: string): number {
                     <tr
                         v-for="item in inventario"
                         :key="item.id"
-                        class="border-b transition-colors last:border-0 hover:bg-muted/30"
+                        class="border-b border-fuchsia-100 transition-colors last:border-0 odd:bg-white/85 even:bg-pink-50/60 hover:bg-fuchsia-100/70"
                     >
                         <td class="px-4 py-3">
                             <div
@@ -243,25 +242,27 @@ function sizeStock(item: Inventario, sizeName: string): number {
                                 />
                             </div>
                         </td>
-                        <td class="max-w-48 px-4 py-3 font-medium">
+                        <td class="max-w-48 px-4 py-3 text-sm font-medium text-slate-800">
                             {{ item.producto?.nombre ?? '—' }}
                         </td>
                         <td class="px-4 py-3">
-                            <Badge variant="secondary">{{
-                                item.producto?.categoria?.nombre ?? '—'
-                            }}</Badge>
+                            <Badge class="border border-fuchsia-200/80 bg-fuchsia-100/80 px-2.5 py-0.5 text-xs font-medium text-fuchsia-800 shadow-none">
+                                {{ item.producto?.categoria?.nombre ?? '—' }}
+                            </Badge>
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-sm font-normal text-slate-700">
                             {{ item.producto?.marca?.nombre ?? '—' }}
                         </td>
                         <td class="px-4 py-3">
-                            <Badge variant="outline" class="text-xs">{{
-                                item.producto?.genero === 'femenino'
-                                    ? 'Femenino'
-                                    : item.producto?.genero === 'masculino'
-                                      ? 'Masculino'
-                                      : (item.producto?.genero ?? '—')
-                            }}</Badge>
+                            <Badge class="border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-700 shadow-none">
+                                {{
+                                    item.producto?.genero === 'femenino'
+                                        ? 'Femenino'
+                                        : item.producto?.genero === 'masculino'
+                                          ? 'Masculino'
+                                          : (item.producto?.genero ?? '—')
+                                }}
+                            </Badge>
                         </td>
                         <td class="px-4 py-3">
                             <div
@@ -271,13 +272,12 @@ function sizeStock(item: Inventario, sizeName: string): number {
                                 <Badge
                                     v-for="size in productSizes(item)"
                                     :key="size"
-                                    variant="outline"
-                                    class="min-w-9 justify-center border-fuchsia-200 bg-fuchsia-50 whitespace-nowrap text-fuchsia-700"
+                                    class="min-w-9 justify-center border border-fuchsia-200/80 bg-fuchsia-100/80 px-2 py-0.5 whitespace-nowrap text-xs font-medium text-fuchsia-800 shadow-none"
                                 >
                                     {{ size }}
                                 </Badge>
                             </div>
-                            <span v-else>—</span>
+                            <span v-else class="text-slate-500">—</span>
                         </td>
                         <td class="px-4 py-3">
                             <div
@@ -287,13 +287,12 @@ function sizeStock(item: Inventario, sizeName: string): number {
                                 <Badge
                                     v-for="size in productSizes(item)"
                                     :key="size"
-                                    variant="outline"
-                                    class="min-w-9 justify-center border-violet-200 bg-violet-100 whitespace-nowrap text-violet-800"
+                                    class="min-w-9 justify-center border border-violet-200 bg-violet-100/80 px-2 py-0.5 whitespace-nowrap text-xs font-semibold text-violet-900 shadow-none"
                                 >
                                     {{ sizeStock(item, size) }}
                                 </Badge>
                             </div>
-                            <span v-else>—</span>
+                            <span v-else class="text-slate-500">—</span>
                         </td>
                         <td class="px-4 py-3">
                             <div
@@ -301,28 +300,28 @@ function sizeStock(item: Inventario, sizeName: string): number {
                                 class="flex items-center gap-2"
                             >
                                 <span
-                                    class="h-4 w-4 rounded-full border"
+                                    class="h-4 w-4 rounded-full border border-slate-300 shadow-sm"
                                     :style="{
                                         backgroundColor:
                                             item.producto.color.codigo_hex,
                                     }"
                                 />
-                                <span>{{ item.producto.color.nombre }}</span>
+                                <span class="text-sm font-normal text-slate-700">{{ item.producto.color.nombre }}</span>
                             </div>
-                            <span v-else>—</span>
+                            <span v-else class="text-slate-500">—</span>
                         </td>
                         <td
-                            class="px-4 py-3 text-center font-mono font-semibold text-emerald-600"
+                            class="px-4 py-3 text-center font-mono text-base font-semibold text-emerald-700"
                         >
                             {{ item.total_entradas }}
                         </td>
                         <td
-                            class="px-4 py-3 text-center font-mono font-semibold text-red-600"
+                            class="px-4 py-3 text-center font-mono text-base font-semibold text-rose-700"
                         >
                             {{ item.total_salidas }}
                         </td>
                         <td
-                            class="px-4 py-3 text-center font-mono text-base font-bold"
+                            class="px-4 py-3 text-center font-mono text-base font-semibold text-slate-800"
                         >
                             {{ item.stock_actual }}
                         </td>
@@ -333,11 +332,11 @@ function sizeStock(item: Inventario, sizeName: string): number {
                                     item.stock_actual > 0
                                 "
                                 type="button"
-                                class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors"
+                                class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors shadow-sm"
                                 :class="
                                     item.disponible
-                                        ? 'border-green-200 bg-green-50 text-green-700 hover:bg-green-100'
-                                        : 'border-red-200 bg-red-50 text-red-700 hover:bg-red-100'
+                                        ? 'border-emerald-200 bg-emerald-100/80 text-emerald-800 hover:bg-emerald-200/80'
+                                        : 'border-rose-200 bg-rose-100/80 text-rose-800 hover:bg-rose-200/80'
                                 "
                                 @click="toggleDisponibleItem(item)"
                             >
@@ -349,11 +348,11 @@ function sizeStock(item: Inventario, sizeName: string): number {
                             </button>
                             <span
                                 v-else
-                                class="inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold"
+                                class="inline-flex rounded-full border px-3 py-1 text-xs font-medium shadow-sm"
                                 :class="
                                     item.stock_actual > 0 && item.disponible
-                                        ? 'border-green-200 bg-green-50 text-green-700'
-                                        : 'border-red-200 bg-red-50 text-red-700'
+                                        ? 'border-emerald-200 bg-emerald-100/80 text-emerald-800'
+                                        : 'border-rose-200 bg-rose-100/80 text-rose-800'
                                 "
                             >
                                 {{

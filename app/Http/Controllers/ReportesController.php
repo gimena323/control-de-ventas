@@ -51,7 +51,7 @@ class ReportesController extends Controller
             'usuario' => Auth::user(),
             'fechaGeneracion' => now()->format('d-m-Y H:i:s'),
             'rangoFechas' => $this->getRangoFechas($request),
-        ])->setPaper('letter', 'landscape');
+        ])->setPaper('a4', 'landscape');
 
         $filename = 'reporte_compras_'.now()->format('Y-m-d_H-i-s').'.pdf';
 
@@ -68,7 +68,7 @@ class ReportesController extends Controller
             'usuario' => Auth::user(),
             'fechaGeneracion' => now()->format('d-m-Y H:i:s'),
             'rangoFechas' => $this->getRangoFechas($request),
-        ])->setPaper('letter', 'landscape');
+        ])->setPaper('a4', 'landscape');
 
         $filename = 'reporte_ventas_'.now()->format('Y-m-d_H-i-s').'.pdf';
 
@@ -175,6 +175,7 @@ class ReportesController extends Controller
 
         return [
             'detalles' => $detalles,
+            'detalles_agrupados' => $this->buildGroupedDetails($detalles, 'compra_id', 'proveedor'),
             'resumen_producto' => $resumenProducto,
             'resumen_proveedor' => $resumenProveedor,
             'total_compras' => $compras->count(),
@@ -280,12 +281,57 @@ class ReportesController extends Controller
 
         return [
             'detalles' => $detalles,
+            'detalles_agrupados' => $this->buildGroupedDetails($detalles, 'venta_id', 'cliente'),
             'resumen_producto' => $resumenProducto,
             'resumen_cliente' => $resumenCliente,
             'total_ventas' => $ventas->count(),
             'total_productos' => collect($detalles)->sum('cantidad'),
             'monto_total' => collect($detalles)->sum('subtotal'),
         ];
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $detalles
+     * @return array<int, array<string, mixed>>
+     */
+    private function buildGroupedDetails(array $detalles, string $idKey, string $partyKey): array
+    {
+        $consolidated = [];
+
+        foreach ($detalles as $detalle) {
+            $key = $detalle[$idKey].'|'.$detalle['descripcion'].'|'.$detalle['precio_unitario'];
+
+            if (isset($consolidated[$key])) {
+                $consolidated[$key]['cantidad'] += (int) $detalle['cantidad'];
+                $consolidated[$key]['subtotal'] += (float) $detalle['subtotal'];
+            } else {
+                $consolidated[$key] = $detalle;
+                $consolidated[$key]['cantidad'] = (int) $detalle['cantidad'];
+                $consolidated[$key]['precio_unitario'] = (float) $detalle['precio_unitario'];
+                $consolidated[$key]['subtotal'] = (float) $detalle['subtotal'];
+            }
+        }
+
+        $byParty = [];
+
+        foreach ($consolidated as $item) {
+            $party = (string) $item[$partyKey];
+            $byParty[$party][] = $item;
+        }
+
+        $grouped = [];
+
+        foreach ($byParty as $items) {
+            $count = count($items);
+
+            foreach ($items as $index => $item) {
+                $item['show_party'] = $index === 0;
+                $item['party_rowspan'] = $count;
+                $grouped[] = $item;
+            }
+        }
+
+        return $grouped;
     }
 
     private function getRangoFechas(Request $request): string

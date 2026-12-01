@@ -11,9 +11,14 @@ import {
     Check,
     ZoomIn,
 } from 'lucide-vue-next';
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch, onMounted } from 'vue';
 import { useCart } from '@/composables/useCart';
 import { usePermissions } from '@/composables/usePermissions';
+import {
+    detectDominantHexFromUrl,
+    findClosestColorId,
+    matchImageColorsOneToOne,
+} from '@/lib/colorDetection';
 import { carrito, catalogo, dashboard } from '@/routes';
 
 type Variante = {
@@ -229,19 +234,6 @@ const selectedVariante = computed(() => {
     );
 });
 
-function selectColor(colorId: number) {
-    selectedColorId.value = colorId === selectedColorId.value ? null : colorId;
-}
-
-function selectTalla(tallaId: number) {
-    selectedTallaId.value = tallaId === selectedTallaId.value ? null : tallaId;
-}
-
-watch(maxStock, (stock) => {
-    cantidad.value =
-        stock > 0 ? Math.min(Math.max(cantidad.value, 1), stock) : 0;
-});
-
 // ---------- Gallery ----------
 const galleryImages = computed<string[]>(() => {
     const images = props.producto.imagenes ?? [];
@@ -253,6 +245,87 @@ const galleryImages = computed<string[]>(() => {
     return props.producto.imagen ? [props.producto.imagen] : [];
 });
 
+const resolvedImageColors = ref<(number | null)[]>([
+    ...(props.producto.imagen_colores ?? []),
+]);
+
+async function detectColorForImageUrl(url: string): Promise<number | null> {
+    const availableColors = props.producto.colores.map((color) => ({
+        id: color.color_id,
+        codigo_hex: color.color_hex,
+    }));
+
+    if (availableColors.length === 0) {
+        return null;
+    }
+
+    if (availableColors.length === 1) {
+        return availableColors[0].id;
+    }
+
+    const hex = await detectDominantHexFromUrl(url);
+
+    if (!hex) {
+        return null;
+    }
+
+    return findClosestColorId(hex, availableColors);
+}
+
+async function resolveAllImageColors() {
+    const saved = props.producto.imagen_colores ?? [];
+    const images = galleryImages.value;
+    const availableColors = props.producto.colores.map((color) => ({
+        id: color.color_id,
+        codigo_hex: color.color_hex,
+    }));
+
+    if (images.length === 0 || availableColors.length === 0) {
+        resolvedImageColors.value = [];
+
+        return;
+    }
+
+    const distinctSaved = new Set(saved.filter((id) => id !== null));
+    const hasMissing =
+        saved.length < images.length || saved.some((id) => id === null);
+    const hasCollapsedDuplicates =
+        images.length > 1 &&
+        availableColors.length > 1 &&
+        distinctSaved.size < Math.min(images.length, availableColors.length);
+
+    if (!hasMissing && !hasCollapsedDuplicates) {
+        resolvedImageColors.value = [...saved];
+
+        return;
+    }
+
+    const hexes = await Promise.all(
+        images.map((url) => detectDominantHexFromUrl(url)),
+    );
+    const oneToOne = matchImageColorsOneToOne(hexes, availableColors);
+
+    resolvedImageColors.value = images.map((_, idx) => {
+        if (!hasCollapsedDuplicates && saved[idx] != null) {
+            return saved[idx];
+        }
+
+        return oneToOne[idx] ?? saved[idx] ?? null;
+    });
+}
+
+onMounted(() => {
+    void resolveAllImageColors();
+});
+
+watch(
+    () => [props.producto.id, galleryImages.value],
+    () => {
+        resolvedImageColors.value = [...(props.producto.imagen_colores ?? [])];
+        void resolveAllImageColors();
+    },
+);
+
 const activeImageIndex = ref(0);
 const currentImage = computed(
     () => galleryImages.value[activeImageIndex.value] ?? null,
@@ -260,6 +333,31 @@ const currentImage = computed(
 
 watch(currentImage, () => {
     mainImageError.value = false;
+});
+
+function selectColor(colorId: number) {
+    selectedColorId.value = colorId === selectedColorId.value ? null : colorId;
+
+    if (!selectedColorId.value) {
+        return;
+    }
+
+    const imageIndex = resolvedImageColors.value.findIndex(
+        (imageColorId) => imageColorId === selectedColorId.value,
+    );
+
+    if (imageIndex >= 0) {
+        activeImageIndex.value = imageIndex;
+    }
+}
+
+function selectTalla(tallaId: number) {
+    selectedTallaId.value = tallaId === selectedTallaId.value ? null : tallaId;
+}
+
+watch(maxStock, (stock) => {
+    cantidad.value =
+        stock > 0 ? Math.min(Math.max(cantidad.value, 1), stock) : 0;
 });
 
 const zoomActive = ref(false);
@@ -274,10 +372,18 @@ function handleZoomMove(e: MouseEvent) {
     };
 }
 
-function selectGalleryImage(index: number) {
+async function selectGalleryImage(index: number) {
     activeImageIndex.value = index;
 
-    const imageColorId = props.producto.imagen_colores[index];
+    let imageColorId = resolvedImageColors.value[index] ?? null;
+
+    if (!imageColorId && galleryImages.value[index]) {
+        imageColorId = await detectColorForImageUrl(galleryImages.value[index]);
+
+        if (imageColorId) {
+            resolvedImageColors.value[index] = imageColorId;
+        }
+    }
 
     if (imageColorId) {
         selectedColorId.value = imageColorId;
@@ -403,40 +509,57 @@ function isLightColor(hex: string): boolean {
                 <!-- ===================== LEFT: GALLERY ===================== -->
                 <section class="lg:self-start" aria-label="Galería de imágenes">
                     <div
-                        class="group relative aspect-square overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-[0_20px_60px_-20px_rgba(147,51,234,0.25)]"
+                        class="gallery-card group relative aspect-square overflow-hidden rounded-3xl border border-amber-100/80 bg-gradient-to-br from-amber-50/70 via-white to-rose-50/70 shadow-[0_24px_65px_-20px_rgba(225,29,72,0.28)]"
                         @mousemove="handleZoomMove"
                         @mouseenter="zoomActive = true"
                         @mouseleave="zoomActive = false"
                     >
-                        <img
-                            v-if="currentImage && !mainImageError"
-                            :key="activeImageIndex"
-                            :src="currentImage"
-                            :alt="producto.nombre"
-                            loading="eager"
-                            class="img-in h-full w-full object-contain select-none"
-                            :class="
-                                zoomActive ? 'cursor-zoom-in' : 'cursor-default'
-                            "
-                            :style="
-                                zoomActive
-                                    ? {
-                                          transform: 'scale(1.9)',
-                                          transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
-                                      }
-                                    : {}
-                            "
-                            @error="mainImageError = true"
-                        />
                         <div
-                            v-else
-                            class="flex h-full items-center justify-center bg-gradient-to-br from-purple-50 to-pink-50"
+                            v-if="!zoomActive"
+                            class="warm-aura pointer-events-none absolute inset-4 rounded-3xl bg-[radial-gradient(circle_at_50%_45%,rgba(251,191,36,0.18),rgba(244,114,182,0.12)_55%,transparent_80%)]"
+                        ></div>
+                        <div
+                            class="relative z-10 h-full w-full"
+                            :class="{ 'img-float': !zoomActive }"
                         >
-                            <Package class="h-24 w-24 text-purple-300/50" />
+                            <img
+                                v-if="currentImage && !mainImageError"
+                                :key="activeImageIndex"
+                                :src="currentImage"
+                                :alt="producto.nombre"
+                                loading="eager"
+                                class="img-in h-full w-full object-contain p-3 drop-shadow-[0_14px_24px_rgba(190,24,93,0.18)] select-none"
+                                :class="
+                                    zoomActive
+                                        ? 'cursor-zoom-in'
+                                        : 'cursor-default'
+                                "
+                                :style="
+                                    zoomActive
+                                        ? {
+                                              transform: 'scale(1.9)',
+                                              transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
+                                          }
+                                        : {}
+                                "
+                                @error="mainImageError = true"
+                            />
+                            <div
+                                v-else
+                                class="flex h-full items-center justify-center bg-gradient-to-br from-amber-50 to-pink-50"
+                            >
+                                <Package class="h-24 w-24 text-purple-300/50" />
+                            </div>
                         </div>
 
+                        <!-- Subtle shine sweep animation -->
+                        <div
+                            v-if="!zoomActive"
+                            class="gallery-shine pointer-events-none absolute inset-0 z-20"
+                        ></div>
+
                         <!-- Availability pill -->
-                        <div class="absolute top-4 left-4">
+                        <div class="absolute top-4 left-4 z-30">
                             <span
                                 v-if="producto.disponible"
                                 class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/95 px-3 py-1.5 text-xs font-semibold text-white shadow-sm backdrop-blur"
@@ -464,7 +587,7 @@ function isLightColor(hex: string): boolean {
 
                         <!-- Zoom hint -->
                         <div
-                            class="absolute right-4 bottom-4 flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1.5 text-[11px] font-medium text-slate-500 shadow-sm backdrop-blur transition-opacity duration-300"
+                            class="absolute right-4 bottom-4 z-30 flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1.5 text-[11px] font-medium text-slate-500 shadow-sm backdrop-blur transition-opacity duration-300"
                             :class="zoomActive ? 'opacity-0' : 'opacity-100'"
                         >
                             <ZoomIn class="h-3.5 w-3.5" />
@@ -474,7 +597,7 @@ function isLightColor(hex: string): boolean {
                         <!-- Zoom lens -->
                         <div
                             v-if="zoomActive"
-                            class="pointer-events-none absolute h-40 w-40 rounded-full border-2 border-purple-400/60 bg-white/10 shadow-[0_0_0_9999px_rgba(255,255,255,0.15)]"
+                            class="pointer-events-none absolute z-30 h-40 w-40 rounded-full border-2 border-purple-400/60 bg-white/10 shadow-[0_0_0_9999px_rgba(255,255,255,0.15)]"
                             :style="{
                                 left: zoomPos.x + '%',
                                 top: zoomPos.y + '%',
@@ -487,7 +610,7 @@ function isLightColor(hex: string): boolean {
                             v-if="galleryImages.length > 1"
                             type="button"
                             aria-label="Imagen anterior"
-                            class="absolute top-1/2 left-4 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-lg ring-1 ring-slate-200 transition-all hover:scale-105 hover:text-purple-700"
+                            class="absolute top-1/2 left-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-lg ring-1 ring-slate-200 transition-all hover:scale-105 hover:text-purple-700"
                             @click="goPrev"
                         >
                             <ChevronLeft class="h-5 w-5" />
@@ -496,7 +619,7 @@ function isLightColor(hex: string): boolean {
                             v-if="galleryImages.length > 1"
                             type="button"
                             aria-label="Imagen siguiente"
-                            class="absolute top-1/2 right-4 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-lg ring-1 ring-slate-200 transition-all hover:scale-105 hover:text-purple-700"
+                            class="absolute top-1/2 right-4 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-lg ring-1 ring-slate-200 transition-all hover:scale-105 hover:text-purple-700"
                             @click="goNext"
                         >
                             <ChevronRight class="h-5 w-5" />
@@ -507,23 +630,23 @@ function isLightColor(hex: string): boolean {
                 <!-- ===================== RIGHT: INFO ===================== -->
                 <section class="flex flex-col gap-6">
                     <!-- Name -->
-                    <div>
+                    <div class="title-enter">
                         <h1
-                            class="text-2xl font-bold tracking-tight sm:text-3xl"
+                            class="title-warm-shimmer bg-gradient-to-r from-slate-900 via-rose-700 to-purple-800 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-3xl"
                         >
                             {{ producto.nombre }}
                         </h1>
-                        <p class="mt-1 text-sm text-slate-400">
+                        <p class="mt-1 text-sm font-medium text-slate-600">
                             Código: #{{ producto.codigo }}
                         </p>
                     </div>
 
                     <!-- Price -->
-                    <div class="border-b border-slate-100 pb-6">
+                    <div class="title-enter-delayed border-b border-slate-100 pb-6">
                         <div>
                             <div class="flex items-baseline gap-3">
                                 <p
-                                    class="bg-gradient-to-r from-purple-600 via-pink-500 to-purple-600 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent"
+                                    class="price-warm-shimmer bg-gradient-to-r from-purple-600 via-pink-500 to-amber-500 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent"
                                 >
                                     {{ formatCurrency(producto.precio_venta) }}
                                 </p>
@@ -534,7 +657,7 @@ function isLightColor(hex: string): boolean {
                     <!-- Short description -->
                     <p
                         v-if="producto.descripcion"
-                        class="line-clamp-2 text-sm leading-relaxed text-slate-500"
+                        class="line-clamp-2 text-sm leading-relaxed text-slate-700"
                     >
                         {{ producto.descripcion }}
                     </p>
@@ -742,17 +865,125 @@ function isLightColor(hex: string): boolean {
 }
 
 @keyframes img-in {
-    from {
+    0% {
         opacity: 0;
-        transform: scale(1.02);
+        transform: scale(0.88) translateY(16px) rotate(-1.5deg);
     }
-    to {
+    65% {
         opacity: 1;
-        transform: scale(1);
+        transform: scale(1.03) translateY(-4px) rotate(0.4deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotate(0deg);
     }
 }
 .img-in {
-    animation: img-in 0.25s ease-out;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: img-in 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes img-float {
+    0%,
+    100% {
+        transform: translateY(0px) scale(1) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-9px) scale(1.028) rotate(1deg);
+    }
+    50% {
+        transform: translateY(-3px) scale(1.04) rotate(0deg);
+    }
+    75% {
+        transform: translateY(-10px) scale(1.025) rotate(-1deg);
+    }
+}
+.img-float {
+    animation: img-float 4.6s ease-in-out infinite;
+    transition: transform 0.35s ease;
+}
+
+@keyframes warm-aura {
+    0%,
+    100% {
+        opacity: 0.7;
+        transform: scale(0.96);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+.warm-aura {
+    animation: warm-aura 4s ease-in-out infinite;
+}
+
+@keyframes title-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.title-enter {
+    animation: title-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.title-enter-delayed {
+    animation: title-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes warm-shimmer {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+.title-warm-shimmer,
+.price-warm-shimmer {
+    background-size: 200% auto;
+    animation: warm-shimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes shine-sweep {
+    0% {
+        transform: translateX(-140%) skewX(-18deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.5;
+    }
+    50%,
+    100% {
+        transform: translateX(220%) skewX(-18deg);
+        opacity: 0;
+    }
+}
+.gallery-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 247, 237, 0.65),
+        transparent
+    );
+    animation: shine-sweep 5s ease-in-out infinite;
+}
+
+.gallery-card {
+    transition:
+        box-shadow 0.45s ease,
+        transform 0.35s ease;
+}
+.gallery-card:hover {
+    box-shadow: 0 28px 70px -18px rgba(225, 29, 72, 0.35);
 }
 </style>

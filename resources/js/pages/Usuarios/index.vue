@@ -218,7 +218,7 @@ function userRoleBadge(roleName: string): string {
             title="Usuarios"
             description="Administra los usuarios del sistema y asigna roles."
         >
-            <template #icon><User class="h-7 w-7" /></template>
+            <template #icon><UserIcon class="h-7 w-7" /></template>
             <Button v-if="can('usuarios.gestion')" @click="openCreateDialog">
                 <Plus class="mr-2 h-4 w-4" />
                 Nuevo Usuario

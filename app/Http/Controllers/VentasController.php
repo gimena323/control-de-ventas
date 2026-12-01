@@ -331,7 +331,7 @@ class VentasController extends Controller
                         'anulacion_venta',
                         $venta->id,
                         Auth::id(),
-                        "Anulación de venta #{$venta->numero_venta}",
+                        "Anulación de venta #{$venta->id}",
                     );
 
                     if ($detalle->variante) {
@@ -648,7 +648,7 @@ class VentasController extends Controller
                 'venta',
                 $venta->id,
                 Auth::id(),
-                "Venta #{$venta->numero_venta}",
+                "Venta #{$venta->id}",
             );
 
             if ($variante) {

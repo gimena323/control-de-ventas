@@ -210,13 +210,13 @@ function submitDelete() {
             <table class="w-full text-sm">
                 <thead>
                     <tr
-                        class="border-b border-violet-200 bg-gradient-to-r from-violet-200 via-pink-100 to-fuchsia-200 text-left"
+                        class="border-b border-fuchsia-200 bg-white/80 text-left text-slate-700"
                     >
-                        <th class="px-4 py-3 font-medium">Proveedor</th>
-                        <th class="px-4 py-3 font-medium">CI/NIT</th>
-                        <th class="px-4 py-3 font-medium">Teléfono</th>
-                        <th class="px-4 py-3 font-medium">Compras</th>
-                        <th class="px-4 py-3 text-right font-medium">
+                        <th class="px-4 py-3 font-semibold text-slate-700">Proveedor</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">CI/NIT</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Teléfono</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Compras</th>
+                        <th class="px-4 py-3 text-right font-semibold text-slate-700">
                             Acciones
                         </th>
                     </tr>
@@ -225,22 +225,22 @@ function submitDelete() {
                     <tr
                         v-for="proveedor in proveedores.data"
                         :key="proveedor.id"
-                        class="border-b transition-colors last:border-0 hover:bg-muted/30"
+                        class="border-b border-fuchsia-100 transition-colors last:border-0 odd:bg-white/85 even:bg-pink-50/60 hover:bg-fuchsia-100/70"
                     >
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10"
+                                    class="flex h-8 w-8 items-center justify-center rounded-full bg-pink-100 text-pink-700"
                                 >
-                                    <Truck class="h-4 w-4 text-primary" />
+                                    <Truck class="h-4 w-4" />
                                 </div>
                                 <div>
-                                    <p class="font-medium">
+                                    <p class="text-sm font-medium text-slate-800">
                                         {{ proveedor.nombre }}
                                     </p>
                                     <p
                                         v-if="proveedor.email"
-                                        class="text-xs text-muted-foreground"
+                                        class="text-xs text-slate-600"
                                     >
                                         {{ proveedor.email }}
                                     </p>
@@ -248,22 +248,24 @@ function submitDelete() {
                             </div>
                         </td>
                         <td class="px-4 py-3">
-                            <span class="font-mono text-xs">{{
+                            <span class="font-mono text-sm text-slate-700">{{
                                 proveedor.ci_nit
                             }}</span>
                         </td>
                         <td class="px-4 py-3">
-                            <span v-if="proveedor.telefono" class="text-xs">{{
-                                proveedor.telefono
-                            }}</span>
-                            <span v-else class="text-xs text-muted-foreground"
-                                >—</span
+                            <span
+                                v-if="proveedor.telefono"
+                                class="text-sm text-slate-700"
+                                >{{ proveedor.telefono }}</span
                             >
+                            <span v-else class="text-sm text-slate-400">—</span>
                         </td>
                         <td class="px-4 py-3">
-                            <Badge variant="secondary">{{
-                                proveedor.compras_count
-                            }}</Badge>
+                            <Badge
+                                variant="secondary"
+                                class="border border-fuchsia-200 bg-fuchsia-100/80 font-medium text-fuchsia-800"
+                                >{{ proveedor.compras_count }}</Badge
+                            >
                         </td>
                         <td class="px-4 py-3 text-right">
                             <div class="flex items-center justify-end gap-1">

@@ -1,0 +1,154 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1420" width="100%" height="100%" style="background-color:#ffffff; font-family:Arial, sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#555555" />
+    </marker>
+    <style>
+      .title { font-size: 26px; font-weight: bold; fill: #111111; text-anchor: middle; }
+      .actor-label { font-size: 19px; font-weight: bold; fill: #222222; text-anchor: middle; }
+      .main-oval-text { font-size: 19px; font-weight: bold; fill: #111111; text-anchor: middle; }
+      .bold-text { font-size: 17px; font-weight: bold; fill: #111111; text-anchor: middle; }
+      .regular-text { font-size: 16px; fill: #111111; text-anchor: middle; }
+      .include-text { font-size: 14px; font-style: italic; fill: #555555; text-anchor: middle; }
+      .note { font-size: 16px; font-style: italic; fill: #555555; text-anchor: middle; }
+      .line-solid { stroke: #333333; stroke-width: 2.2; }
+      .line-dashed { stroke: #555555; stroke-width: 1.8; stroke-dasharray: 6,4; }
+      .oval-green { fill: #DCF8E6; stroke: #27AE60; stroke-width: 2.6; }
+      .oval-blue { fill: #D6EAF8; stroke: #2980B9; stroke-width: 2.8; }
+      .oval-purple { fill: #F4ECFC; stroke: #8E44AD; stroke-width: 2.2; }
+      .actor-body { stroke: #282828; stroke-width: 2.8; fill: none; }
+      .frame-border { stroke: #787878; stroke-width: 2.0; fill: none; }
+      .frame-tab { stroke: #787878; stroke-width: 2.0; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- FRAME -->
+  <rect x="25" y="25" width="2150" height="1370" class="frame-border" />
+  <polygon points="25,25 150,25 170,58 25,58" class="frame-tab" />
+  <text x="48" y="46" font-size="16px" font-weight="bold" fill="#3c3c3c">Sprint 1</text>
+
+  <!-- Title -->
+  <text x="1100" y="58" class="title">Figura 9: Diagrama de Casos de Uso del Sprint 1 (Gestión de Usuarios y Productos)</text>
+
+  <!-- SOLID LINES FROM ACTORS -->
+  <line x1="155" y1="240" x2="350" y2="130" class="line-solid" />
+  <line x1="155" y1="260" x2="345" y2="260" class="line-solid" />
+  <line x1="155" y1="285" x2="340" y2="575" class="line-solid" />
+  <line x1="155" y1="305" x2="340" y2="1155" class="line-solid" />
+  
+  <line x1="155" y1="785" x2="350" y2="150" class="line-solid" />
+  <line x1="155" y1="820" x2="340" y2="1170" class="line-solid" />
+
+  <!-- SOLID LINES: CLIENTE -->
+  <line x1="1975" y1="1170" x2="1655" y2="1170" class="line-solid" />
+  <line x1="1975" y1="1210" x2="580" y2="1200" class="line-solid" />
+
+  <!-- DASHED LINES: GESTION DE USUARIOS (ONLY 3) -->
+  <line x1="460" y1="260" x2="1000" y2="95" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="460" y1="260" x2="1000" y2="170" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="460" y1="260" x2="1000" y2="245" class="line-dashed" marker-end="url(#arrow)" />
+
+  <!-- DASHED LINES: GESTION DE PRODUCTOS (7 INCLUDES) -->
+  <line x1="460" y1="590" x2="1000" y2="345" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="460" y1="590" x2="1000" y2="420" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="460" y1="590" x2="1000" y2="495" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="460" y1="590" x2="1000" y2="570" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="460" y1="590" x2="1000" y2="645" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="460" y1="590" x2="1000" y2="720" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="460" y1="590" x2="1000" y2="795" class="line-dashed" marker-end="url(#arrow)" />
+
+  <!-- EXTEND: GESTION PRODUCTOS -> CONSULTAR CATALOGO -->
+  <line x1="460" y1="590" x2="460" y2="1170" class="line-dashed" marker-end="url(#arrow)" />
+
+  <!-- INCLUDE: CONSULTAR CATALOGO -> FILTRAR PRENDAS -->
+  <line x1="460" y1="1170" x2="1000" y2="1170" class="line-dashed" marker-end="url(#arrow)" />
+
+  <!-- OVALS: GREEN -->
+  <ellipse cx="460" cy="130" rx="110" ry="32" class="oval-green" />
+  <text x="460" y="136" class="main-oval-text">Iniciar sesión</text>
+
+  <ellipse cx="460" cy="260" rx="115" ry="37" class="oval-green" />
+  <text x="460" y="254" class="main-oval-text">Gestión de</text>
+  <text x="460" y="276" class="main-oval-text">usuarios</text>
+
+  <!-- OVALS: BLUE -->
+  <ellipse cx="460" cy="590" rx="120" ry="42" class="oval-blue" />
+  <text x="460" y="584" class="main-oval-text">Gestión de</text>
+  <text x="460" y="606" class="main-oval-text">productos</text>
+
+  <!-- OVALS: PURPLE USUARIOS -->
+  <g class="regular-text">
+    <ellipse cx="1000" cy="95" rx="135" ry="25" class="oval-purple" /><text x="1000" y="101">Gestionar roles y permisos</text>
+    <ellipse cx="1000" cy="170" rx="135" ry="25" class="oval-purple" /><text x="1000" y="176">Activar o desactivar usuarios</text>
+    <ellipse cx="1000" cy="245" rx="135" ry="25" class="oval-purple" /><text x="1000" y="251">Actualizar perfil y contraseña</text>
+  </g>
+
+  <!-- OVALS: PURPLE PRODUCTOS -->
+  <g class="regular-text">
+    <ellipse cx="1000" cy="345" rx="140" ry="25" class="oval-purple" /><text x="1000" y="351">Gestionar categorías</text>
+    <ellipse cx="1000" cy="420" rx="140" ry="25" class="oval-purple" /><text x="1000" y="426">Gestionar marcas</text>
+    <ellipse cx="1000" cy="495" rx="140" ry="25" class="oval-purple" /><text x="1000" y="501">Gestionar tallas</text>
+    <ellipse cx="1000" cy="570" rx="140" ry="25" class="oval-purple" /><text x="1000" y="576">Gestionar colores</text>
+    <ellipse cx="1000" cy="645" rx="140" ry="25" class="oval-purple" /><text x="1000" y="651">Registrar género e imágenes</text>
+    <ellipse cx="1000" cy="720" rx="140" ry="25" class="oval-purple" /><text x="1000" y="726">Generar variantes de talla y color</text>
+    <ellipse cx="1000" cy="795" rx="140" ry="25" class="oval-purple" /><text x="1000" y="801">Crear control de inventario</text>
+  </g>
+
+  <!-- OVALS: PURPLE CATALOGO Y CLIENTE -->
+  <ellipse cx="460" cy="1170" rx="120" ry="35" class="oval-purple" />
+  <text x="460" y="1164" class="bold-text">Consultar el</text>
+  <text x="460" y="1184" class="bold-text">catálogo</text>
+
+  <ellipse cx="1000" cy="1170" rx="140" ry="27" class="oval-purple" />
+  <text x="1000" y="1164" class="regular-text">Filtrar prendas por</text>
+  <text x="1000" y="1184" class="regular-text">categoría, talla y marca</text>
+
+  <ellipse cx="1520" cy="1170" rx="135" ry="28" class="oval-purple" />
+  <text x="1520" y="1176" class="bold-text">Iniciar sesión con Google</text>
+
+  <!-- LABELS FOR DASHED LINES -->
+  <g class="include-text">
+    <rect x="705" y="170" width="70" height="18" fill="#ffffff" /><text x="740" y="184">«include»</text>
+    <rect x="705" y="210" width="70" height="18" fill="#ffffff" /><text x="740" y="224">«include»</text>
+    <rect x="705" y="245" width="70" height="18" fill="#ffffff" /><text x="740" y="259">«include»</text>
+
+    <rect x="705" y="445" width="70" height="18" fill="#ffffff" /><text x="740" y="459">«include»</text>
+    <rect x="705" y="490" width="70" height="18" fill="#ffffff" /><text x="740" y="504">«include»</text>
+    <rect x="705" y="535" width="70" height="18" fill="#ffffff" /><text x="740" y="549">«include»</text>
+    <rect x="705" y="575" width="70" height="18" fill="#ffffff" /><text x="740" y="589">«include»</text>
+    <rect x="705" y="615" width="70" height="18" fill="#ffffff" /><text x="740" y="629">«include»</text>
+    <rect x="705" y="655" width="70" height="18" fill="#ffffff" /><text x="740" y="669">«include»</text>
+    <rect x="705" y="695" width="70" height="18" fill="#ffffff" /><text x="740" y="709">«include»</text>
+
+    <rect x="425" y="870" width="70" height="18" fill="#ffffff" /><text x="460" y="884">«extend»</text>
+    <rect x="705" y="1161" width="70" height="18" fill="#ffffff" /><text x="740" y="1175">«include»</text>
+  </g>
+
+  <!-- ACTORS (STICK FIGURES) -->
+  <!-- Administradora (Purple Head) -->
+  <circle cx="130" cy="212" r="16" fill="#8E44AD" stroke="#282828" stroke-width="2.8" />
+  <line x1="130" y1="228" x2="130" y2="262" class="actor-body" />
+  <line x1="106" y1="240" x2="154" y2="240" class="actor-body" />
+  <line x1="130" y1="262" x2="110" y2="294" class="actor-body" />
+  <line x1="130" y1="262" x2="150" y2="294" class="actor-body" />
+  <text x="130" y="322" class="actor-label">Administradora</text>
+
+  <!-- Vendedora (Pink Head) -->
+  <circle cx="130" cy="772" r="16" fill="#E91E63" stroke="#282828" stroke-width="2.8" />
+  <line x1="130" y1="788" x2="130" y2="822" class="actor-body" />
+  <line x1="106" y1="800" x2="154" y2="800" class="actor-body" />
+  <line x1="130" y1="822" x2="110" y2="854" class="actor-body" />
+  <line x1="130" y1="822" x2="150" y2="854" class="actor-body" />
+  <text x="130" y="882" class="actor-label">Vendedora</text>
+
+  <!-- Cliente (Green Head) -->
+  <circle cx="2000" cy="1122" r="16" fill="#27AE60" stroke="#282828" stroke-width="2.8" />
+  <line x1="2000" y1="1138" x2="2000" y2="1172" class="actor-body" />
+  <line x1="1976" y1="1150" x2="2024" y2="1150" class="actor-body" />
+  <line x1="2000" y1="1172" x2="1980" y2="1204" class="actor-body" />
+  <line x1="2000" y1="1172" x2="2020" y2="1204" class="actor-body" />
+  <text x="2000" y="1232" class="actor-label">Cliente</text>
+
+  <!-- APA 7 NOTE -->
+  <text x="1100" y="1395" class="note">Nota: Elaboración propia a partir del sistema web de información Emma Fashion, 2026.</text>
+</svg>

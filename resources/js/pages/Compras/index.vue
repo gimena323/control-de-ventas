@@ -531,27 +531,32 @@ function getFullName(user: Compra['user']): string {
             <img
                 src="/images/dashboard-boutique-hero.png"
                 alt="Boutique Emma Fashion"
-                class="absolute inset-0 h-full w-full object-cover object-right"
+                class="absolute inset-0 h-full w-full object-cover object-center"
             />
             <div
-                class="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/5 sm:via-white/85 lg:via-white/65"
+                class="absolute inset-0 bg-gradient-to-r from-white/45 via-white/20 to-white/10"
             ></div>
             <div
-                class="relative flex min-h-40 flex-col items-start justify-between gap-5 p-5 sm:flex-row sm:items-center sm:p-7 lg:min-h-44"
+                class="absolute inset-0 bg-gradient-to-t from-rose-950/10 via-transparent to-white/5"
+            ></div>
+            <div
+                class="relative flex min-h-[144px] flex-col items-start justify-between gap-4 px-5 py-4 sm:min-h-[160px] sm:flex-row sm:items-center sm:px-7 sm:py-5"
             >
-                <div class="flex items-center gap-4 sm:gap-5">
+                <div class="flex items-center gap-4">
                     <div
-                        class="flex size-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 via-fuchsia-600 to-violet-800 text-white shadow-xl shadow-fuchsia-300/60 sm:size-20"
+                        class="flex size-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 via-fuchsia-600 to-violet-800 text-white shadow-xl shadow-fuchsia-300/60 sm:size-[76px]"
                     >
-                        <ShoppingCart class="size-8 sm:size-9" />
+                        <ShoppingCart class="size-7 sm:size-8" />
                     </div>
                     <div>
                         <h1
-                            class="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl"
+                            class="text-2xl font-black tracking-tight text-slate-950 drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)] sm:text-[26px]"
                         >
                             Gestión de Compras
                         </h1>
-                        <p class="mt-1 text-sm text-slate-600 sm:text-base">
+                        <p
+                            class="mt-1 text-sm font-medium text-slate-800 drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)]"
+                        >
                             Administra las compras del sistema.
                         </p>
                     </div>
@@ -595,17 +600,17 @@ function getFullName(user: Compra['user']): string {
             <table class="w-full min-w-[1050px] text-sm">
                 <thead>
                     <tr
-                        class="border-b border-violet-200 bg-gradient-to-r from-violet-200 via-pink-100 to-fuchsia-200 text-left text-slate-900"
+                        class="border-b border-fuchsia-200 bg-white/80 text-left text-slate-700"
                     >
-                        <th class="px-4 py-3 font-medium">ID</th>
-                        <th class="px-4 py-3 font-medium">Producto</th>
-                        <th class="px-4 py-3 text-center font-medium">Talla</th>
-                        <th class="px-4 py-3 font-medium">Color</th>
-                        <th class="px-4 py-3 font-medium">Proveedor</th>
-                        <th class="px-4 py-3 font-medium">Fecha</th>
-                        <th class="px-4 py-3 font-medium">Total</th>
-                        <th class="px-4 py-3 font-medium">Usuario</th>
-                        <th class="px-4 py-3 text-right font-medium">
+                        <th class="px-4 py-3 font-semibold text-slate-700">ID</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Producto</th>
+                        <th class="px-4 py-3 text-center font-semibold text-slate-700">Talla</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Color</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Proveedor</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Fecha</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Total</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Usuario</th>
+                        <th class="px-4 py-3 text-right font-semibold text-slate-700">
                             Acciones
                         </th>
                     </tr>
@@ -614,7 +619,7 @@ function getFullName(user: Compra['user']): string {
                     <tr
                         v-for="compra in purchaseProductRows"
                         :key="compra.row_key"
-                        class="border-b border-violet-100 transition-colors last:border-0 odd:bg-violet-100/50 even:bg-pink-50/70 hover:bg-pink-200/60"
+                        class="border-b border-fuchsia-100 transition-colors last:border-0 odd:bg-white/85 even:bg-pink-50/60 hover:bg-fuchsia-100/70"
                     >
                         <td class="px-4 py-3">
                             <div
@@ -622,13 +627,13 @@ function getFullName(user: Compra['user']): string {
                                 class="grid justify-items-start gap-1.5"
                             >
                                 <span
-                                    class="inline-flex rounded-lg bg-violet-100 px-2.5 py-1 text-sm font-semibold text-violet-800"
+                                    class="inline-flex rounded-lg border border-violet-200 bg-violet-100/90 px-2.5 py-1 text-sm font-semibold text-violet-900"
                                 >
                                     #{{ compra.purchase_number }}
                                 </span>
                                 <span
                                     v-if="compra.estado === 'anulada'"
-                                    class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700"
+                                    class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800"
                                 >
                                     Anulada
                                 </span>
@@ -642,14 +647,14 @@ function getFullName(user: Compra['user']): string {
                                         1,
                                     )"
                                     :key="detalle.id"
-                                    class="flex items-center gap-2 text-xs"
+                                    class="flex items-center gap-2 text-sm"
                                 >
                                     <span
-                                        class="flex h-7 w-7 items-center justify-center rounded-full bg-pink-50 text-primary"
+                                        class="flex h-7 w-7 items-center justify-center rounded-full bg-pink-100 text-pink-700"
                                     >
                                         <ShoppingCart class="h-3.5 w-3.5" />
                                     </span>
-                                    <span class="font-semibold text-slate-800">
+                                    <span class="font-medium text-slate-800">
                                         {{ detalle.producto }}
                                     </span>
                                 </div>
@@ -660,7 +665,7 @@ function getFullName(user: Compra['user']): string {
                                 <span
                                     v-for="detalle in compra.grouped_details"
                                     :key="detalle.id"
-                                    class="inline-flex min-w-8 justify-center rounded-full bg-violet-100 px-2 py-1 text-xs font-semibold text-violet-700"
+                                    class="inline-flex min-w-8 justify-center rounded-full border border-fuchsia-200 bg-fuchsia-100/80 px-2.5 py-1 text-xs font-semibold text-fuchsia-800"
                                 >
                                     {{ detailSize(detalle) }}
                                 </span>
@@ -671,7 +676,7 @@ function getFullName(user: Compra['user']): string {
                                 <span
                                     v-for="detalle in compra.grouped_details"
                                     :key="detalle.id"
-                                    class="inline-flex w-fit items-center gap-1.5 rounded-full bg-violet-50 px-2 py-1 text-xs text-slate-700"
+                                    class="inline-flex w-fit items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 shadow-sm"
                                 >
                                     <span
                                         class="h-2.5 w-2.5 rounded-full border border-slate-300"
@@ -687,31 +692,31 @@ function getFullName(user: Compra['user']): string {
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10"
+                                    class="flex h-8 w-8 items-center justify-center rounded-full bg-pink-100 text-pink-700"
                                 >
                                     <ShoppingCart
-                                        class="h-4 w-4 text-primary"
+                                        class="h-4 w-4"
                                     />
                                 </div>
                                 <div>
-                                    <p class="font-medium">
+                                    <p class="text-sm font-medium text-slate-800">
                                         {{ compra.proveedor?.nombre ?? '—' }}
                                     </p>
                                 </div>
                             </div>
                         </td>
                         <td class="px-4 py-3">
-                            <span class="text-xs">{{
+                            <span class="text-sm text-slate-600">{{
                                 formatDate(compra.fecha)
                             }}</span>
                         </td>
                         <td class="px-4 py-3">
-                            <span class="font-medium">{{
+                            <span class="text-sm font-semibold text-slate-800">{{
                                 formatCurrency(compra.row_total)
                             }}</span>
                         </td>
                         <td class="px-4 py-3">
-                            <span class="text-xs">{{ 'Administradora' }}</span>
+                            <span class="text-sm text-slate-600">{{ 'Administradora' }}</span>
                         </td>
                         <td class="px-4 py-3 text-right">
                             <div class="flex items-center justify-end gap-1">

@@ -7,6 +7,8 @@ import {
     MessageCircle,
     Menu,
     CircleUserRound,
+    Home,
+    LayoutGrid,
     X,
 } from 'lucide-vue-next';
 import { ref, watch } from 'vue';
@@ -50,9 +52,6 @@ function searchProducts() {
                 <span class="inline-flex items-center gap-2"
                     ><MapPin class="size-3" /> Eterazama, Bolivia</span
                 >
-                <a class="hidden sm:block" href="https://wa.me/59174828621"
-                    >Atención por WhatsApp</a
-                >
             </div>
         </div>
         <div
@@ -70,12 +69,35 @@ function searchProducts() {
                 />
                 <span class="truncate">Emma Fashion</span>
             </Link>
-            <Link :href="principal()" class="hidden text-sm md:block"
-                >Inicio</Link
+            <nav
+                aria-label="Navegación principal"
+                class="hidden items-center gap-1 rounded-full border border-pink-100 bg-pink-50/70 p-1 shadow-xs md:flex"
             >
-            <Link :href="catalogo()" class="hidden text-sm md:block"
-                >Catálogo</Link
-            >
+                <Link
+                    :href="principal()"
+                    class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition-all duration-200"
+                    :class="
+                        page.url === '/'
+                            ? 'bg-gradient-to-r from-pink-500 to-fuchsia-600 text-white shadow-sm shadow-pink-200'
+                            : 'text-slate-700 hover:bg-white hover:text-fuchsia-700 hover:shadow-xs'
+                    "
+                >
+                    <Home class="size-3.5" />
+                    Inicio
+                </Link>
+                <Link
+                    :href="catalogo()"
+                    class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition-all duration-200"
+                    :class="
+                        page.url.startsWith('/catalogo')
+                            ? 'bg-gradient-to-r from-pink-500 to-fuchsia-600 text-white shadow-sm shadow-pink-200'
+                            : 'text-slate-700 hover:bg-white hover:text-fuchsia-700 hover:shadow-xs'
+                    "
+                >
+                    <LayoutGrid class="size-3.5" />
+                    Catálogo
+                </Link>
+            </nav>
             <form
                 class="order-last flex w-full items-center gap-2 rounded-lg border border-pink-100 bg-pink-50/40 px-3 md:order-none md:ml-auto md:min-w-64 md:flex-1"
                 @submit.prevent="searchProducts"
@@ -157,16 +179,21 @@ function searchProducts() {
         </div>
         <nav class="bg-gradient-to-r from-fuchsia-700 to-pink-600 text-white">
             <div
-                class="mx-auto flex max-w-[88rem] items-center gap-4 overflow-x-auto px-4 py-2.5 text-[11px] font-semibold whitespace-nowrap sm:gap-6 sm:px-5 sm:py-3 sm:text-xs"
+                class="mx-auto flex max-w-[88rem] items-center gap-4 overflow-x-auto px-4 py-2.5 text-[11px] font-semibold tracking-wide whitespace-nowrap sm:gap-6 sm:px-5 sm:py-3 sm:text-xs"
             >
-                <Link :href="catalogo()">CATEGORÍAS</Link>
-                <Link :href="catalogo()">CATÁLOGO</Link>
-                <Link :href="principal({ query: {} }).url + '#nuevos'"
+                <Link
+                    :href="catalogo()"
+                    class="transition-opacity hover:opacity-85"
+                    >CATEGORÍAS</Link
+                >
+                <Link
+                    :href="principal({ query: {} }).url + '#nuevos'"
+                    class="transition-opacity hover:opacity-85"
                     >NOVEDADES</Link
                 >
                 <a
                     href="https://wa.me/59174828621"
-                    class="ml-auto inline-flex items-center gap-2"
+                    class="ml-auto inline-flex items-center gap-2 transition-opacity hover:opacity-85"
                     ><MessageCircle class="size-4" /> WHATSAPP</a
                 >
             </div>

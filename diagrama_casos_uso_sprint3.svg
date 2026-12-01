@@ -1,0 +1,165 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2300 1380" width="100%" height="100%" style="background-color:#ffffff; font-family:Arial, sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#555555" />
+    </marker>
+    <style>
+      .title { font-size: 26px; font-weight: bold; fill: #111111; text-anchor: middle; }
+      .actor-label { font-size: 19px; font-weight: bold; fill: #2E7D32; text-anchor: middle; }
+      .main-oval-text { font-size: 19px; font-weight: bold; fill: #111111; text-anchor: middle; }
+      .bold-text { font-size: 17px; font-weight: bold; fill: #111111; text-anchor: middle; }
+      .regular-text { font-size: 16px; fill: #111111; text-anchor: middle; }
+      .include-text { font-size: 14px; font-style: italic; fill: #555555; text-anchor: middle; }
+      .note { font-size: 16px; font-style: italic; fill: #555555; text-anchor: middle; }
+      .line-solid { stroke: #333333; stroke-width: 2.2; }
+      .line-dashed { stroke: #555555; stroke-width: 1.8; stroke-dasharray: 6,4; }
+      .oval-blue { fill: #D6EAF8; stroke: #2980B9; stroke-width: 3.0; }
+      .oval-purple { fill: #F4ECFC; stroke: #8E44AD; stroke-width: 2.2; }
+      .oval-yellow { fill: #FEF9E7; stroke: #D4AC0D; stroke-width: 2.2; }
+      .oval-teal { fill: #E8F8F5; stroke: #16A085; stroke-width: 2.2; }
+      .actor-shape { stroke: #2E7D32; stroke-width: 3.0; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- Title -->
+  <text x="1150" y="45" class="title">Figura 23: Diagrama de Casos de Uso del Sprint 3 (Gestión de Clientes y Gestión de Ventas)</text>
+
+  <!-- SOLID LINES FROM ACTORS -->
+  <line x1="165" y1="220" x2="335" y2="245" class="line-solid" />
+  <line x1="165" y1="235" x2="335" y2="605" class="line-solid" />
+  <line x1="165" y1="565" x2="335" y2="265" class="line-solid" />
+  <line x1="165" y1="580" x2="335" y2="620" class="line-solid" />
+  
+  <line x1="165" y1="1085" x2="345" y2="1040" class="line-solid" />
+  <line x1="165" y1="1100" x2="565" y2="1115" class="line-solid" />
+  <line x1="165" y1="1115" x2="565" y2="1205" class="line-solid" />
+
+  <!-- DASHED LINES: GESTIONAR CLIENTES -->
+  <line x1="430" y1="250" x2="890" y2="70" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="430" y1="250" x2="890" y2="140" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="430" y1="250" x2="890" y2="210" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="430" y1="250" x2="890" y2="280" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="430" y1="250" x2="890" y2="350" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="430" y1="250" x2="890" y2="420" class="line-dashed" marker-end="url(#arrow)" />
+
+  <!-- DASHED LINES: GESTIONAR VENTAS DIRECT -->
+  <line x1="430" y1="620" x2="380" y2="780" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="430" y1="620" x2="630" y2="780" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="430" y1="620" x2="380" y2="860" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="430" y1="620" x2="630" y2="860" class="line-dashed" marker-end="url(#arrow)" />
+
+  <!-- DASHED LINES: HUBS -->
+  <line x1="430" y1="620" x2="970" y2="560" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="430" y1="620" x2="970" y2="690" class="line-dashed" marker-end="url(#arrow)" />
+
+  <!-- DASHED LINES: REGISTRAR VENTA STEPS -->
+  <line x1="970" y1="560" x2="1500" y2="420" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="970" y1="560" x2="1500" y2="475" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="970" y1="560" x2="1500" y2="530" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="970" y1="560" x2="1500" y2="585" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="970" y1="560" x2="1500" y2="640" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="970" y1="560" x2="1500" y2="695" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="970" y1="560" x2="1500" y2="750" class="line-dashed" marker-end="url(#arrow)" />
+
+  <!-- DASHED LINES: CONFIRMAR SOLICITUD -->
+  <line x1="970" y1="690" x2="1500" y2="750" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="970" y1="690" x2="1500" y2="810" class="line-dashed" marker-end="url(#arrow)" />
+
+  <!-- DASHED LINE: ANULAR VENTA -->
+  <line x1="630" y1="860" x2="1500" y2="875" class="line-dashed" marker-end="url(#arrow)" />
+
+  <!-- DASHED LINES: CLIENTE -->
+  <line x1="670" y1="1115" x2="970" y2="1115" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="970" y1="1115" x2="1440" y2="1115" class="line-dashed" marker-end="url(#arrow)" />
+  <line x1="970" y1="1115" x2="970" y2="690" class="line-dashed" marker-end="url(#arrow)" />
+
+  <!-- OVALS: MAIN BLUE -->
+  <ellipse cx="430" cy="250" rx="105" ry="38" class="oval-blue" />
+  <text x="430" y="244" class="main-oval-text">Gestionar</text>
+  <text x="430" y="266" class="main-oval-text">clientes</text>
+
+  <ellipse cx="430" cy="620" rx="105" ry="38" class="oval-blue" />
+  <text x="430" y="614" class="main-oval-text">Gestionar</text>
+  <text x="430" y="636" class="main-oval-text">ventas</text>
+
+  <!-- OVALS: PURPLE CLIENTS -->
+  <g class="regular-text">
+    <ellipse cx="890" cy="70" rx="120" ry="24" class="oval-purple" /><text x="890" y="76">Registrar cliente</text>
+    <ellipse cx="890" cy="140" rx="120" ry="24" class="oval-purple" /><text x="890" y="146">Listar clientes</text>
+    <ellipse cx="890" cy="210" rx="120" ry="24" class="oval-purple" /><text x="890" y="216">Buscar cliente</text>
+    <ellipse cx="890" cy="280" rx="120" ry="24" class="oval-purple" /><text x="890" y="286">Consultar cliente</text>
+    <ellipse cx="890" cy="350" rx="120" ry="24" class="oval-purple" /><text x="890" y="356">Editar cliente</text>
+    <ellipse cx="890" cy="420" rx="120" ry="24" class="oval-purple" /><text x="890" y="426">Cambiar estado del cliente</text>
+  </g>
+
+  <!-- OVALS: YELLOW DIRECT CASES -->
+  <g class="regular-text">
+    <ellipse cx="380" cy="780" rx="100" ry="24" class="oval-yellow" /><text x="380" y="786">Buscar venta</text>
+    <ellipse cx="630" cy="780" rx="100" ry="24" class="oval-yellow" /><text x="630" y="786">Consultar venta</text>
+    <ellipse cx="380" cy="860" rx="100" ry="24" class="oval-yellow" /><text x="380" y="866">Imprimir comprobante</text>
+    <ellipse cx="630" cy="860" rx="100" ry="24" class="oval-yellow" /><text x="630" y="866">Anular venta</text>
+  </g>
+
+  <!-- OVALS: YELLOW HUBS -->
+  <ellipse cx="970" cy="560" rx="120" ry="33" class="oval-yellow" />
+  <text x="970" y="554" class="bold-text">Registrar venta</text>
+  <text x="970" y="574" class="bold-text">(en tienda física)</text>
+
+  <ellipse cx="970" cy="690" rx="120" ry="33" class="oval-yellow" />
+  <text x="970" y="684" class="bold-text">Confirmar solicitud</text>
+  <text x="970" y="704" class="bold-text">de compra (QR)</text>
+
+  <!-- OVALS: YELLOW STEPS -->
+  <g class="regular-text">
+    <ellipse cx="1500" cy="420" rx="130" ry="23" class="oval-yellow" /><text x="1500" y="426">Seleccionar cliente</text>
+    <ellipse cx="1500" cy="475" rx="130" ry="23" class="oval-yellow" /><text x="1500" y="481">Seleccionar producto y talla</text>
+    <ellipse cx="1500" cy="530" rx="130" ry="23" class="oval-yellow" /><text x="1500" y="536">Ingresar cantidad y precio</text>
+    <ellipse cx="1500" cy="585" rx="130" ry="23" class="oval-yellow" /><text x="1500" y="591">Verificar existencias</text>
+    <ellipse cx="1500" cy="640" rx="130" ry="23" class="oval-yellow" /><text x="1500" y="646">Aplicar descuento</text>
+    <ellipse cx="1500" cy="695" rx="130" ry="23" class="oval-yellow" /><text x="1500" y="701">Calcular total</text>
+    <ellipse cx="1500" cy="750" rx="130" ry="23" class="oval-yellow" /><text x="1500" y="756">Actualizar inventario (salida)</text>
+    <ellipse cx="1500" cy="810" rx="130" ry="23" class="oval-yellow" /><text x="1500" y="816">Verificar comprobante de pago</text>
+    <ellipse cx="1500" cy="875" rx="130" ry="23" class="oval-yellow" /><text x="1500" y="881">Restaurar inventario (entrada)</text>
+  </g>
+
+  <!-- OVALS: TEAL CLIENT -->
+  <g class="regular-text">
+    <ellipse cx="450" cy="1040" rx="115" ry="26" class="oval-teal" /><text x="450" y="1046">Consultar catálogo de ropa</text>
+    <ellipse cx="670" cy="1115" rx="115" ry="26" class="oval-teal" /><text x="670" y="1121">Agregar producto al carrito</text>
+    <ellipse cx="970" cy="1115" rx="120" ry="26" class="oval-teal" /><text x="970" y="1121">Realizar solicitud con pago QR</text>
+    <ellipse cx="1440" cy="1115" rx="130" ry="26" class="oval-teal" /><text x="1440" y="1121">Adjuntar comprobante de pago</text>
+    <ellipse cx="670" cy="1205" rx="115" ry="26" class="oval-teal" /><text x="670" y="1211">Consultar mis compras confirmadas</text>
+  </g>
+
+  <!-- ACTORS (STICK FIGURES) -->
+  <!-- Administradora -->
+  <circle cx="130" cy="190" r="15" class="actor-shape" />
+  <line x1="130" y1="205" x2="130" y2="236" class="actor-shape" />
+  <line x1="106" y1="216" x2="154" y2="216" class="actor-shape" />
+  <line x1="130" y1="236" x2="110" y2="268" class="actor-shape" />
+  <line x1="130" y1="236" x2="150" y2="268" class="actor-shape" />
+  <text x="130" y="295" class="actor-label">Administradora</text>
+
+  <!-- Vendedora -->
+  <circle cx="130" cy="550" r="15" class="actor-shape" />
+  <line x1="130" y1="565" x2="130" y2="596" class="actor-shape" />
+  <line x1="106" y1="576" x2="154" y2="576" class="actor-shape" />
+  <line x1="130" y1="596" x2="110" y2="628" class="actor-shape" />
+  <line x1="130" y1="596" x2="150" y2="628" class="actor-shape" />
+  <text x="130" y="655" class="actor-label">Vendedora</text>
+
+  <!-- Cliente -->
+  <circle cx="130" cy="1070" r="15" class="actor-shape" />
+  <line x1="130" y1="1085" x2="130" y2="1116" class="actor-shape" />
+  <line x1="106" y1="1096" x2="154" y2="1096" class="actor-shape" />
+  <line x1="130" y1="1116" x2="110" y2="1148" class="actor-shape" />
+  <line x1="130" y1="1116" x2="150" y2="1148" class="actor-shape" />
+  <text x="130" y="1175" class="actor-label">Cliente</text>
+
+  <!-- NOTIFICATION LABEL BOX -->
+  <rect x="915" y="885" width="110" height="24" fill="#ffffff" />
+  <text x="970" y="902" class="include-text">«notificación»</text>
+
+  <!-- APA 7 NOTE -->
+  <text x="1150" y="1360" class="note">Nota: Elaboración propia a partir del sistema web de información Emma Fashion, 2026.</text>
+</svg>

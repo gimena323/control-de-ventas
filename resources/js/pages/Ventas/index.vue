@@ -825,7 +825,10 @@ async function printComprobante(): Promise<void> {
             <template #icon><TrendingUp class="h-7 w-7" /></template>
             <div class="flex items-center gap-2">
                 <Link :href="'/ventas/anuladas'">
-                    <Button variant="outline">
+                    <Button
+                        variant="outline"
+                        class="border-fuchsia-200 bg-white/90 text-slate-800 shadow-sm hover:bg-white"
+                    >
                         <History class="mr-2 h-4 w-4" />
                         Movimientos
                     </Button>
@@ -1087,14 +1090,14 @@ async function printComprobante(): Promise<void> {
             <table class="w-full text-sm">
                 <thead>
                     <tr
-                        class="border-b border-violet-200 bg-gradient-to-r from-violet-200 via-pink-100 to-fuchsia-200 text-left"
+                        class="border-b border-fuchsia-200 bg-white/80 text-left text-slate-700"
                     >
-                        <th class="px-4 py-3 font-medium">Cliente</th>
-                        <th class="px-4 py-3 font-medium">Productos</th>
-                        <th class="px-4 py-3 font-medium">Total</th>
-                        <th class="px-4 py-3 font-medium">Descuento</th>
-                        <th class="px-4 py-3 font-medium">Fecha</th>
-                        <th class="px-4 py-3 text-right font-medium">
+                        <th class="px-4 py-3 font-semibold text-slate-700">Cliente</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Productos</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Total</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Descuento</th>
+                        <th class="px-4 py-3 font-semibold text-slate-700">Fecha</th>
+                        <th class="px-4 py-3 text-right font-semibold text-slate-700">
                             Acciones
                         </th>
                     </tr>
@@ -1103,17 +1106,17 @@ async function printComprobante(): Promise<void> {
                     <tr
                         v-for="venta in ventas.data"
                         :key="venta.id"
-                        class="border-b border-fuchsia-100 bg-pink-50/60 transition-colors last:border-0 hover:bg-violet-100/70"
+                        class="border-b border-fuchsia-100 transition-colors last:border-0 odd:bg-white/85 even:bg-pink-50/60 hover:bg-fuchsia-100/70"
                     >
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10"
+                                    class="flex h-8 w-8 items-center justify-center rounded-full bg-pink-100 text-pink-700"
                                 >
-                                    <User class="h-4 w-4 text-primary" />
+                                    <User class="h-4 w-4" />
                                 </div>
                                 <div>
-                                    <p class="font-semibold">
+                                    <p class="text-sm font-medium text-slate-800">
                                         {{ getClientFullName(venta.cliente) }}
                                     </p>
                                 </div>
@@ -1125,27 +1128,27 @@ async function printComprobante(): Promise<void> {
                                     v-for="detalle in venta.detalles"
                                     :key="detalle.id"
                                 >
-                                    <p class="text-sm font-medium">
+                                    <p class="text-sm font-medium text-slate-800">
                                         {{ detalle.producto }}
                                     </p>
-                                    <p class="text-xs text-muted-foreground">
+                                    <p class="text-xs text-slate-500">
                                         Stock: {{ detalle.cantidad }}
                                     </p>
                                 </div>
                             </div>
                         </td>
                         <td class="px-4 py-3">
-                            <span class="font-medium">{{
+                            <span class="text-sm font-semibold text-slate-800">{{
                                 formatCurrency(venta.total)
                             }}</span>
                         </td>
                         <td class="px-4 py-3">
-                            <p class="font-semibold text-emerald-600">
+                            <p class="text-sm font-medium text-emerald-700">
                                 {{ formatCurrency(saleDiscount(venta)) }}
                             </p>
                         </td>
                         <td class="px-4 py-3">
-                            <span class="text-xs">{{
+                            <span class="text-sm text-slate-600">{{
                                 formatDate(venta.fecha)
                             }}</span>
                         </td>
@@ -1301,8 +1304,8 @@ async function printComprobante(): Promise<void> {
                 <DialogTitle>{{
                     editingVenta
                         ? editingVenta.estado === 'anulada'
-                            ? `Reactivar venta ${editingVenta.numero_venta ?? '#' + editingVenta.id}`
-                            : `Editar venta ${editingVenta.numero_venta ?? '#' + editingVenta.id}`
+                            ? 'Reactivar venta'
+                            : 'Editar venta'
                         : 'Nueva Venta'
                 }}</DialogTitle>
                 <DialogDescription>
@@ -2221,8 +2224,8 @@ async function printComprobante(): Promise<void> {
             >
                 <div class="flex justify-between gap-4">
                     <span class="text-muted-foreground">Número de venta</span>
-                    <span class="font-mono font-semibold">{{
-                        ventaRegistrada.numero_venta
+                    <span class="font-mono font-semibold">Venta #{{
+                        ventaRegistrada.id ?? ventaRegistrada.numero_venta
                     }}</span>
                 </div>
                 <div class="flex justify-between gap-4">
@@ -2269,7 +2272,7 @@ async function printComprobante(): Promise<void> {
                 <DialogTitle>Anular Venta</DialogTitle>
                 <DialogDescription>
                     ¿Está seguro de anular la venta
-                    <strong>{{ ventaToDelete?.numero_venta }}</strong
+                    <strong>#{{ ventaToDelete?.id ?? ventaToDelete?.numero_venta }}</strong
                     >? Se devolverá automáticamente el stock de todos los
                     productos vendidos.
                 </DialogDescription>
@@ -2294,7 +2297,7 @@ async function printComprobante(): Promise<void> {
                 <DialogTitle>Comprobante de Venta</DialogTitle>
                 <DialogDescription v-if="ventaToPrint">
                     Comprobante de la venta
-                    <strong>{{ ventaToPrint.numero_venta }}</strong
+                    <strong>#{{ ventaToPrint.id ?? ventaToPrint.numero_venta }}</strong
                     >.
                 </DialogDescription>
             </DialogHeader>
@@ -2359,7 +2362,7 @@ async function printComprobante(): Promise<void> {
                             <p
                                 class="mt-1 font-mono text-sm font-bold text-slate-800"
                             >
-                                {{ ventaToPrint.numero_venta }}
+                                Venta #{{ ventaToPrint.id ?? ventaToPrint.numero_venta }}
                             </p>
                         </div>
                         <div

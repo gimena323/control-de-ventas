@@ -120,13 +120,19 @@ class InventarioController extends Controller
     /** @return array<string, mixed> */
     private function formatMovement(InventarioMovimiento $movimiento): array
     {
+        $motivo = $movimiento->motivo;
+        if ($motivo) {
+            $motivo = preg_replace('/VNT-\d{8}-0*(\d+)/', '#$1', $motivo);
+            $motivo = preg_replace('/#+#/', '#', (string) $motivo);
+        }
+
         return [
             'id' => $movimiento->id,
             'inventario_id' => $movimiento->inventario_id,
             'producto' => $movimiento->inventario?->producto?->nombre ?? 'Producto no disponible',
             'tipo' => $movimiento->tipo,
             'cantidad' => $movimiento->cantidad,
-            'motivo' => $movimiento->motivo,
+            'motivo' => $motivo,
             'origen_tipo' => $movimiento->origen_tipo,
             'origen_id' => $movimiento->origen_id,
             'origen' => $this->originLabel($movimiento),

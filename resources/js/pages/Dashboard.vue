@@ -382,7 +382,7 @@ const decorSparkles: {
 
         <!-- ===================== BANNER BIENVENIDA ===================== -->
         <div
-            class="relative z-10 min-h-[300px] overflow-hidden rounded-[2rem] border border-white/80 shadow-[0_24px_60px_-20px_rgba(224,150,170,0.45)]"
+            class="relative z-10 min-h-[148px] overflow-hidden rounded-[2rem] border border-white/80 shadow-[0_24px_60px_-20px_rgba(224,150,170,0.45)] sm:min-h-[164px]"
         >
             <div class="absolute inset-0">
                 <img
@@ -399,41 +399,41 @@ const decorSparkles: {
             </div>
 
             <div
-                class="relative flex h-full flex-col justify-center px-8 py-12 sm:px-12 sm:py-16"
+                class="relative flex h-full flex-col justify-center px-6 py-5 sm:px-8 sm:py-6"
             >
-                <div class="flex flex-wrap items-center justify-between gap-8">
-                    <div class="flex items-center gap-5 sm:gap-6">
+                <div class="flex flex-wrap items-center justify-between gap-6">
+                    <div class="flex items-center gap-4">
                         <div class="relative flex-shrink-0">
                             <div
-                                class="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-[#C2185B] via-[#E91E63] to-[#7B1FA2] p-[3px] shadow-[0_18px_40px_-10px_rgba(233,30,99,0.5)] ring-4 ring-white/80 sm:h-24 sm:w-24"
+                                class="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#C2185B] via-[#E91E63] to-[#7B1FA2] p-[3px] shadow-[0_18px_40px_-10px_rgba(233,30,99,0.5)] ring-4 ring-white/80 sm:h-20 sm:w-20"
                             >
                                 <div
                                     class="flex h-full w-full items-center justify-center rounded-full bg-white/15 backdrop-blur-xl"
                                 >
                                     <span
-                                        class="block text-3xl leading-none font-bold text-white drop-shadow-md sm:text-4xl"
+                                        class="block text-2xl leading-none font-bold text-white drop-shadow-md sm:text-3xl"
                                         v-text="userInitial"
                                     ></span>
                                 </div>
                             </div>
                             <span
-                                class="absolute -right-1 -bottom-1 flex h-7 w-7 items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-pink-100"
+                                class="absolute -right-1 -bottom-1 flex h-6 w-6 items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-pink-100"
                             >
-                                <Sparkles class="h-4 w-4 text-[#E91E63]" />
+                                <Sparkles class="h-3.5 w-3.5 text-[#E91E63]" />
                             </span>
                         </div>
 
                         <div class="max-w-xl">
                             <h1
-                                class="bg-gradient-to-r from-[#E91E63] via-[#C2185B] to-[#7B1FA2] bg-clip-text text-3xl font-bold tracking-tight text-transparent drop-shadow-[0_1px_10px_rgba(255,255,255,0.95)] sm:text-4xl"
+                                class="bg-gradient-to-r from-[#E91E63] via-[#C2185B] to-[#7B1FA2] bg-clip-text text-2xl font-bold tracking-tight text-transparent drop-shadow-[0_1px_10px_rgba(255,255,255,0.95)] sm:text-[26px]"
                             >
                                 {{ roleInfo.greeting }} {{ userName }}
                             </h1>
                             <div
-                                class="mt-2 flex flex-wrap items-center gap-2.5"
+                                class="mt-1.5 flex flex-wrap items-center gap-2"
                             >
                                 <span
-                                    class="inline-flex items-center gap-1.5 rounded-full border border-rose-200/60 bg-white/85 px-3.5 py-1 text-sm font-semibold text-[#C2185B] shadow-sm backdrop-blur-md"
+                                    class="inline-flex items-center gap-1.5 rounded-full border border-rose-200/60 bg-white/85 px-3 py-0.5 text-xs font-semibold text-[#C2185B] shadow-sm backdrop-blur-md"
                                 >
                                     <span
                                         class="h-1.5 w-1.5 rounded-full bg-[#E91E63]"
@@ -441,7 +441,7 @@ const decorSparkles: {
                                     {{ roleInfo.roleName }}
                                 </span>
                                 <p
-                                    class="text-base font-semibold text-[#4A3F3A] drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)]"
+                                    class="text-sm font-semibold text-[#4A3F3A] drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)]"
                                 >
                                     {{ roleInfo.title }}
                                 </p>

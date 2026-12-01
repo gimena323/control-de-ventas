@@ -15,7 +15,7 @@ import {
     X,
 } from 'lucide-vue-next';
 import type { AcceptableValue } from 'reka-ui';
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import {
     index,
     update,
@@ -37,6 +37,7 @@ import {
     detectDominantHex,
     detectDominantHexFromUrl,
     findClosestColorId,
+    matchImageColorsOneToOne,
 } from '@/lib/colorDetection';
 import type { Categoria, Color, Marca, Producto, Talla } from '@/types';
 
@@ -95,37 +96,124 @@ const form = useForm({
     genero: props.producto.genero ?? 'femenino',
 });
 
-const existingImages = ref(
+const existingImages = ref<
+    {
+        id: number;
+        color_id: number | null;
+        url: string;
+        detectedHex: string | null;
+    }[]
+>(
     (props.producto.imagenes ?? []).map((imagen) => ({
         id: imagen.id,
         color_id: imagen.color_id,
         url: `/storage/${imagen.ruta}`,
+        detectedHex: null,
     })),
 );
-const imagePreviews = ref<{ name: string; url: string }[]>([]);
+const imagePreviews = ref<
+    {
+        name: string;
+        url: string;
+        color_id: number | null;
+        detectedHex: string | null;
+    }[]
+>([]);
+const selectedColors = computed(() =>
+    props.colores.filter((color) => form.colores.includes(color.id)),
+);
 const selectedName = <T extends { id: number; nombre: string }>(
     items: T[],
     id: string,
 ) => items.find((item) => String(item.id) === id)?.nombre;
 
-function handleImageUpload(event: Event) {
+onMounted(async () => {
+    if (selectedColors.value.length === 0) {
+        return;
+    }
+
+    const missingIndices: number[] = [];
+    const hexes: (string | null)[] = [];
+
+    for (let i = 0; i < existingImages.value.length; i++) {
+        if (existingImages.value[i].color_id === null) {
+            missingIndices.push(i);
+            const hex = await detectDominantHexFromUrl(
+                existingImages.value[i].url,
+            );
+            existingImages.value[i].detectedHex = hex;
+            hexes.push(hex);
+        }
+    }
+
+    if (missingIndices.length > 0) {
+        const matched = matchImageColorsOneToOne(hexes, selectedColors.value);
+
+        missingIndices.forEach((imgIdx, k) => {
+            existingImages.value[imgIdx].color_id = matched[k] ?? null;
+        });
+    }
+});
+
+async function handleImageUpload(event: Event) {
     const target = event.target as HTMLInputElement;
     const available = Math.max(
         0,
         10 - existingImages.value.length - form.imagenes.length,
     );
     const files = Array.from(target.files ?? []).slice(0, available);
+    const newIndices: number[] = [];
 
     for (const file of files) {
         form.imagenes.push(file);
-        imagePreviews.value.push({
-            name: file.name,
-            url: URL.createObjectURL(file),
+        const previewIdx =
+            imagePreviews.value.push({
+                name: file.name,
+                url: URL.createObjectURL(file),
+                color_id: null,
+                detectedHex: null,
+            }) - 1;
+
+        imagePreviews.value[previewIdx].detectedHex =
+            await detectDominantHex(file);
+        newIndices.push(previewIdx);
+    }
+
+    if (newIndices.length > 0 && selectedColors.value.length > 0) {
+        const matched = matchImageColorsOneToOne(
+            newIndices.map((idx) => imagePreviews.value[idx].detectedHex),
+            selectedColors.value,
+        );
+
+        newIndices.forEach((idx, k) => {
+            imagePreviews.value[idx].color_id = matched[k] ?? null;
         });
     }
 
     target.value = '';
 }
+
+watch(
+    () => form.colores,
+    () => {
+        for (const image of [...existingImages.value, ...imagePreviews.value]) {
+            const stillValid =
+                image.color_id !== null &&
+                form.colores.includes(image.color_id);
+
+            if (!stillValid) {
+                image.color_id =
+                    image.detectedHex && selectedColors.value.length > 0
+                        ? findClosestColorId(
+                              image.detectedHex,
+                              selectedColors.value,
+                          )
+                        : null;
+            }
+        }
+    },
+    { deep: true },
+);
 
 function removeExistingImage(index: number) {
     const [image] = existingImages.value.splice(index, 1);
@@ -147,17 +235,20 @@ function onMarcaChange(value: AcceptableValue) {
 }
 
 async function submit() {
-    const coloresDisponibles = props.colores.filter((color) =>
-        form.colores.includes(color.id),
-    );
+    const coloresDisponibles = selectedColors.value;
 
     const coloresExistentes = await Promise.all(
         existingImages.value.map(async (image) => {
-            if (image.color_id !== null) {
-                return null;
+            if (
+                image.color_id !== null &&
+                form.colores.includes(image.color_id)
+            ) {
+                return { id: image.id, color_id: image.color_id };
             }
 
-            const hex = await detectDominantHexFromUrl(image.url);
+            const hex =
+                image.detectedHex ??
+                (await detectDominantHexFromUrl(image.url));
 
             if (!hex) {
                 return null;
@@ -174,8 +265,19 @@ async function submit() {
     );
 
     form.imagenes_colores = await Promise.all(
-        form.imagenes.map(async (file) => {
-            const hex = await detectDominantHex(file);
+        form.imagenes.map(async (file, idx) => {
+            const manualColorId = imagePreviews.value[idx]?.color_id ?? null;
+
+            if (
+                manualColorId !== null &&
+                form.colores.includes(manualColorId)
+            ) {
+                return manualColorId;
+            }
+
+            const hex =
+                imagePreviews.value[idx]?.detectedHex ??
+                (await detectDominantHex(file));
 
             if (!hex) {
                 return null;
@@ -424,53 +526,95 @@ async function submit() {
                             <div
                                 v-for="(image, index) in existingImages"
                                 :key="image.id"
-                                class="group relative aspect-square overflow-hidden rounded-lg border bg-muted"
+                                class="flex flex-col gap-1.5"
                             >
-                                <img
-                                    :src="image.url"
-                                    :alt="`Imagen guardada ${index + 1}`"
-                                    class="h-full w-full object-cover"
-                                />
-                                <span
-                                    v-if="index === 0"
-                                    class="absolute bottom-2 left-2 rounded-full bg-fuchsia-600 px-2 py-1 text-[10px] font-semibold text-white"
-                                    >Principal</span
+                                <div
+                                    class="group relative aspect-square overflow-hidden rounded-lg border bg-muted"
                                 >
-                                <button
-                                    type="button"
-                                    class="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-white/95 text-red-500 shadow-sm hover:bg-red-50"
-                                    :aria-label="`Eliminar imagen guardada ${index + 1}`"
-                                    @click="removeExistingImage(index)"
+                                    <img
+                                        :src="image.url"
+                                        :alt="`Imagen guardada ${index + 1}`"
+                                        class="h-full w-full object-cover"
+                                    />
+                                    <span
+                                        v-if="index === 0"
+                                        class="absolute bottom-2 left-2 rounded-full bg-fuchsia-600 px-2 py-1 text-[10px] font-semibold text-white"
+                                        >Principal</span
+                                    >
+                                    <button
+                                        type="button"
+                                        class="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-white/95 text-red-500 shadow-sm hover:bg-red-50"
+                                        :aria-label="`Eliminar imagen guardada ${index + 1}`"
+                                        @click="removeExistingImage(index)"
+                                    >
+                                        <X class="h-4 w-4" />
+                                    </button>
+                                </div>
+                                <select
+                                    v-if="selectedColors.length > 0"
+                                    v-model="image.color_id"
+                                    aria-label="Color de la imagen guardada"
+                                    class="h-8 w-full rounded-lg border border-fuchsia-200 bg-white px-2 text-xs font-medium text-slate-700 focus:border-fuchsia-500 focus:outline-none"
                                 >
-                                    <X class="h-4 w-4" />
-                                </button>
+                                    <option :value="null">
+                                        Detectar automático
+                                    </option>
+                                    <option
+                                        v-for="color in selectedColors"
+                                        :key="color.id"
+                                        :value="color.id"
+                                    >
+                                        {{ color.nombre }}
+                                    </option>
+                                </select>
                             </div>
                             <div
                                 v-for="(preview, index) in imagePreviews"
                                 :key="preview.url"
-                                class="group relative aspect-square overflow-hidden rounded-lg border bg-muted"
+                                class="flex flex-col gap-1.5"
                             >
-                                <img
-                                    :src="preview.url"
-                                    :alt="`Nueva imagen ${index + 1}`"
-                                    class="h-full w-full object-cover"
-                                />
-                                <span
-                                    v-if="
-                                        existingImages.length === 0 &&
-                                        index === 0
-                                    "
-                                    class="absolute bottom-2 left-2 rounded-full bg-fuchsia-600 px-2 py-1 text-[10px] font-semibold text-white"
-                                    >Principal</span
+                                <div
+                                    class="group relative aspect-square overflow-hidden rounded-lg border bg-muted"
                                 >
-                                <button
-                                    type="button"
-                                    class="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-white/95 text-red-500 shadow-sm hover:bg-red-50"
-                                    :aria-label="`Eliminar imagen nueva ${index + 1}`"
-                                    @click="removeNewImage(index)"
+                                    <img
+                                        :src="preview.url"
+                                        :alt="`Nueva imagen ${index + 1}`"
+                                        class="h-full w-full object-cover"
+                                    />
+                                    <span
+                                        v-if="
+                                            existingImages.length === 0 &&
+                                            index === 0
+                                        "
+                                        class="absolute bottom-2 left-2 rounded-full bg-fuchsia-600 px-2 py-1 text-[10px] font-semibold text-white"
+                                        >Principal</span
+                                    >
+                                    <button
+                                        type="button"
+                                        class="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-white/95 text-red-500 shadow-sm hover:bg-red-50"
+                                        :aria-label="`Eliminar imagen nueva ${index + 1}`"
+                                        @click="removeNewImage(index)"
+                                    >
+                                        <X class="h-4 w-4" />
+                                    </button>
+                                </div>
+                                <select
+                                    v-if="selectedColors.length > 0"
+                                    v-model="preview.color_id"
+                                    aria-label="Color de la nueva imagen"
+                                    class="h-8 w-full rounded-lg border border-fuchsia-200 bg-white px-2 text-xs font-medium text-slate-700 focus:border-fuchsia-500 focus:outline-none"
                                 >
-                                    <X class="h-4 w-4" />
-                                </button>
+                                    <option :value="null">
+                                        Detectar automático
+                                    </option>
+                                    <option
+                                        v-for="color in selectedColors"
+                                        :key="color.id"
+                                        :value="color.id"
+                                    >
+                                        {{ color.nombre }}
+                                    </option>
+                                </select>
                             </div>
                         </div>
                         <p class="text-xs text-muted-foreground">

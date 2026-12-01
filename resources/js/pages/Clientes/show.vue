@@ -225,8 +225,8 @@ function formatCurrency(value: string | number): string {
                                     </div>
                                 </td>
                                 <td class="px-6 py-3">
-                                    <span class="font-mono text-xs">{{
-                                        venta.numero_venta
+                                    <span class="font-mono text-xs font-semibold">Venta #{{
+                                        venta.id
                                     }}</span>
                                 </td>
                                 <td class="px-6 py-3 font-medium">

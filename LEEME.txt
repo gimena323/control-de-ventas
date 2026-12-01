@@ -1,0 +1,242 @@
+================================================================================
+LEEME.txt — GUÍA RÁPIDA DE INSTALACIÓN Y EJECUCIÓN
+Sistema Web de Control de Ventas e Inventario — Emma Fashion
+Año: 2026
+================================================================================
+
+--------------------------------------------------------------------------------
+1. INFORMACIÓN DEL PROYECTO:
+--------------------------------------------------------------------------------
+
+Título del sistema web:
+Sistema Web de Control de Ventas e Inventario — Emma Fashion
+
+Breve descripción:
+Emma Fashion es una aplicación web para la gestión integral comercial de una
+boutique de ropa. El sistema permite la publicación de un catálogo de productos,
+la consulta de prendas por categoría, marca, talla y color, la gestión del
+carrito y de pedidos de clientes, así como la administración interna de
+productos, variantes, inventario y movimientos de stock.
+
+La plataforma incorpora autenticación de usuarios, autenticación con Google,
+verificación de correo, control de acceso por roles y permisos, gestión de
+clientes, proveedores, compras y ventas, registro de anulaciones, seguimiento
+de solicitudes de pedido y generación de reportes de compras y ventas en formato
+PDF. El panel administrativo muestra indicadores de productos, stock bajo,
+ventas del día y del mes, clientes, usuarios, compras y proveedores.
+
+Autor:
+Gimena Quinaya Colque
+
+Carrera / Institución:
+Carrera de Sistemas Informáticos — Instituto Tecnológico Eterazama
+
+Año:
+2026
+
+
+--------------------------------------------------------------------------------
+2. ESTRUCTURA DEL DISCO (CD/DVD):
+--------------------------------------------------------------------------------
+
+El soporte de entrega debe organizarse de la siguiente manera:
+
+01_Tesis_PDF/
+    Contiene el documento final de la tesis de grado en formato PDF.
+
+02_Sistema_Web/
+    Contiene el código fuente completo del sistema web, incluyendo la carpeta
+    de dependencias de PHP (vendor/), las dependencias de JavaScript
+    (node_modules/), los recursos compilados de la interfaz (public/build/),
+    las migraciones, los seeders, las rutas, los controladores, los modelos y
+    las vistas de la aplicación.
+
+03_Base_de_Datos/
+    Contiene el respaldo de la base de datos en formato .sql, con la estructura
+    de las tablas y los datos de prueba necesarios para ejecutar el sistema.
+
+LEEME.txt
+    Corresponde al presente archivo de guía rápida, instalación y acceso.
+
+
+--------------------------------------------------------------------------------
+3. REQUISITOS TÉCNICOS:
+--------------------------------------------------------------------------------
+
+Lenguaje de programación PHP:
+    Versión requerida declarada en composer.json: PHP ^8.3.
+    Versión verificada en el entorno de desarrollo: PHP 8.3.30.
+
+Framework y paquetes principales de backend:
+    Laravel Framework: ^13.7 (versión instalada: 13.7.0).
+    Inertia.js para Laravel: ^3.0 (versión instalada: 3.0.6).
+    Laravel Fortify: ^1.34 (versión instalada: 1.37.0).
+    Laravel Socialite: * (versión instalada: 5.29.0).
+    Laravel Wayfinder: ^0.1.14 (versión instalada: 0.1.16).
+    DomPDF: ^3.1.
+
+Lenguaje y herramientas de frontend:
+    Node.js: package.json no declara una restricción explícita de versión; la
+    herramienta Vite ^8.0.0 exige Node.js ^20.19.0 o >=22.12.0. Versión
+    verificada en el entorno de desarrollo: Node.js v22.22.0.
+    Vue: ^3.5.13 (versión instalada: 3.5.33).
+    Inertia.js para Vue 3: ^3.0.0 (versión instalada: 3.0.3).
+    Vite: ^8.0.0 (versión instalada: 8.0.10).
+    Tailwind CSS: ^4.1.1 (versión instalada: 4.2.4).
+    TypeScript: ^5.2.2.
+    ESLint: ^9.17.0 (versión instalada: 9.39.4).
+    Prettier: ^3.4.2 (versión instalada: 3.8.3).
+
+Gestor de base de datos:
+    El proyecto utiliza MySQL. La configuración efectiva del archivo .env
+    corresponde a MySQL en el host 127.0.0.1, puerto 3306, con el nombre exacto
+    de base de datos control_emmafashion. La versión de MySQL verificada en el
+    entorno de desarrollo es 8.0.41. composer.json y package.json no fijan una
+    versión mínima del gestor de base de datos.
+
+Servidor local recomendado:
+    Se recomienda Laragon, por ser el entorno en el que se encuentra instalado
+    el proyecto (C:\laragon\www\control_emmafashion). También es compatible con
+    XAMPP, colocando el proyecto en C:\xampp\htdocs\control_emmafashion.
+    La URL exacta configurada en el archivo .env es:
+    http://localhost:8000
+
+
+--------------------------------------------------------------------------------
+4. GUÍA DE INSTALACIÓN Y EJECUCIÓN LOCAL (PASO A PASO):
+--------------------------------------------------------------------------------
+
+Paso 1. Copiar el proyecto.
+    Si se utiliza Laragon, copie la carpeta 02_Sistema_Web dentro de:
+        C:\laragon\www\
+    y conserve el nombre control_emmafashion, de modo que la ruta final sea:
+        C:\laragon\www\control_emmafashion
+
+    Si se utiliza XAMPP, copie la carpeta 02_Sistema_Web dentro de:
+        C:\xampp\htdocs\
+    y conserve el nombre control_emmafashion, de modo que la ruta final sea:
+        C:\xampp\htdocs\control_emmafashion
+
+Paso 2. Verificar las dependencias incluidas.
+    El código fuente analizado ya incluye las dependencias instaladas y listas
+    para usar:
+        vendor/        -> dependencias de PHP instaladas.
+        node_modules/  -> dependencias de JavaScript instaladas.
+        public/build/  -> recursos compilados de la interfaz y manifest.json.
+
+    Por esta razón, no es necesario ejecutar composer install, npm install ni
+    npm run build para poner en marcha la entrega. Estos comandos solo deben
+    ejecutarse si alguna de las carpetas anteriores no fue incluida en el disco.
+
+Paso 3. Configurar el archivo .env.
+    En la raíz del proyecto, copie el archivo .env.example con el nombre .env,
+    o conserve el archivo .env incluido en la entrega. Verifique especialmente
+    las siguientes líneas:
+
+        APP_NAME="Emma Fashion"
+        APP_ENV=local
+        APP_URL=http://localhost:8000
+        APP_LOCALE=es
+        APP_FALLBACK_LOCALE=es
+        DB_CONNECTION=mysql
+        DB_HOST=127.0.0.1
+        DB_PORT=3306
+        DB_DATABASE=control_emmafashion
+        DB_USERNAME=root
+        DB_PASSWORD=[COMPLETAR CONTRASEÑA LOCAL DE MySQL/MariaDB]
+
+    El nombre exacto de la base de datos es control_emmafashion. Tenga en
+    cuenta que .env.example viene inicialmente con DB_CONNECTION=sqlite; debe
+    cambiarlo a mysql. La clave APP_KEY debe conservarse si el archivo .env ya
+    la contiene; si no existe, genérela con php artisan key:generate.
+
+Paso 4. Crear e importar la base de datos.
+    Inicie Laragon o XAMPP y asegúrese de que el servicio MySQL/MariaDB esté
+    funcionando. Ingrese a phpMyAdmin desde el panel correspondiente.
+
+    Cree una base de datos con el nombre exacto:
+        control_emmafashion
+
+    Seleccione esa base de datos y use la opción Importar para cargar el
+    archivo .sql incluido en la carpeta 03_Base_de_Datos/. El nombre exacto del
+    archivo debe verificarse en la entrega:
+        [COMPLETAR NOMBRE DEL ARCHIVO .SQL]
+
+    Si no se dispone del respaldo .sql, prepare la estructura y los usuarios de
+    prueba desde la raíz del proyecto con:
+        php artisan migrate --seed
+
+Paso 5. Levantar el servidor local.
+    Desde la raíz del proyecto, ejecute:
+        php artisan serve --host=0.0.0.0 --port=8000
+
+    Mantenga la terminal abierta mientras utiliza el sistema.
+
+Paso 6. Acceder al sistema.
+    Abra un navegador web y diríjase a la URL exacta configurada:
+        http://localhost:8000
+
+    Desde allí se muestra la tienda Emma Fashion. Para acceder al panel
+    administrativo, utilice una de las credenciales indicadas en la sección 5.
+
+    Nota: si se decide usar el servidor web de Laragon o XAMPP en lugar de
+    php artisan serve, el documento raíz debe apuntar a la carpeta public/ y
+    el valor APP_URL del archivo .env debe actualizarse a la dirección que se
+    haya configurado. Para la entrega se recomienda conservar la URL indicada
+    anteriormente.
+
+
+--------------------------------------------------------------------------------
+5. CREDENCIALES DE ACCESO (USUARIOS DE PRUEBA):
+--------------------------------------------------------------------------------
+
+Los siguientes usuarios están definidos en el archivo:
+database/seeders/UsuariosSeeder.php
+
+    Perfil: Administrador
+    Nombre: Administrador
+    Correo / usuario: admin@gmail.com
+    Contraseña: admin1234
+    Rol: admin
+
+    Perfil: Vendedora
+    Nombre: Vendedora
+    Correo / usuario: vendedora@gmail.com
+    Contraseña: vendedora1234
+    Rol: vendedor
+
+    Perfil: Encargado de Inventario
+    Nombre: Encargado Inventario
+    Correo / usuario: inventario@gmail.com
+    Contraseña: inventario1234
+    Rol: encargado_inventario
+
+Observaciones:
+    El seeder DatabaseSeeder.php ejecuta PermissionsSeeder y UsuariosSeeder, por
+    lo que estos tres usuarios quedan creados con sus respectivos roles y
+    permisos al poblar la base de datos. La contraseña se almacena cifrada en
+    la base de datos mediante bcrypt.
+
+    Antes de grabar el disco, verifique que el respaldo .sql incluya estos tres
+    correos; en la base de datos activa revisada no se encontraron. Si no están
+    presentes, ejecute php artisan db:seed --class=UsuariosSeeder y exporte
+    nuevamente la base de datos.
+
+    El rol cliente se crea en PermissionsSeeder.php, pero no se define un
+    usuario cliente de prueba en los seeders. Para probar el flujo de compra
+    como cliente, debe registrarse un usuario con ese rol o incorporarlo al
+    respaldo .sql de la entrega.
+
+    La autenticación con Google está disponible, pero requiere configurar las
+    credenciales GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET en el archivo .env.
+
+
+--------------------------------------------------------------------------------
+6. REPOSITORIO OFICIAL EN LÍNEA:
+--------------------------------------------------------------------------------
+
+Repositorio remoto de respaldo en GitHub:
+https://github.com/gimena323/control-de-ventas.git
+
+Rama principal configurada: main.
+================================================================================
