@@ -5,19 +5,19 @@
     <title>Reporte de Compras - Emma Fashion</title>
     <style>
         @page {
-            margin: 22pt 28pt 22pt 28pt;
-        }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+            margin: 1cm;
         }
         body {
+            margin: 0;
+            padding: 0;
             font-family: Arial, Helvetica, sans-serif;
             font-size: 8.5pt;
             color: #1e293b;
             line-height: 1.3;
             background-color: #ffffff;
+        }
+        p {
+            margin: 0;
         }
 
         .page-container {

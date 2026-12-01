@@ -51,10 +51,43 @@ defineProps<{
                         {{ description }}
                     </CardDescription>
                 </CardHeader>
-                <CardContent class="px-6 pt-3 pb-5 sm:px-8">
+                <CardContent class="auth-dark-content px-6 pt-3 pb-5 sm:px-8">
                     <slot />
                 </CardContent>
             </div>
         </div>
     </div>
 </template>
+
+<style scoped>
+.auth-dark-content :deep(label) {
+    color: #fdf2f8;
+}
+
+.auth-dark-content :deep(input:not([type='checkbox'])) {
+    background-color: #641957;
+    color: #ffffff;
+    border-color: rgba(249, 168, 212, 0.55);
+}
+
+.auth-dark-content :deep(input::placeholder) {
+    color: rgba(251, 207, 232, 0.7);
+}
+
+.auth-dark-content :deep(input:-webkit-autofill) {
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0 1000px #641957 inset;
+}
+
+.auth-dark-content :deep(p.text-red-600) {
+    color: #fda4af;
+}
+
+.auth-dark-content :deep(.relative button[type='button']) {
+    color: #fbcfe8;
+}
+
+.auth-dark-content :deep(.relative button[type='button']:hover) {
+    color: #ffffff;
+}
+</style>

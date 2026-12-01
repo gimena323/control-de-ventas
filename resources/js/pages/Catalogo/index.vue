@@ -1,26 +1,21 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Head, router } from '@inertiajs/vue3';
 import {
     Heart,
     X,
     ShoppingBag,
-    Store,
-    LogOut,
-    UserRound,
     Tags,
     ChevronRight,
     Flower2,
     Shirt,
-    MessageCircle,
 } from 'lucide-vue-next';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import ProductCard from '@/components/ProductCard.vue';
+import StorefrontFooter from '@/components/StorefrontFooter.vue';
 import StorefrontHeader from '@/components/StorefrontHeader.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { useCart } from '@/composables/useCart';
-import { usePermissions } from '@/composables/usePermissions';
-import { carrito, catalogo, logout, perfil, principal } from '@/routes';
+import { catalogo } from '@/routes';
 
 type ColorResumen = {
     color_nombre: string;
@@ -61,10 +56,6 @@ type Props = {
 
 const props = defineProps<Props>();
 
-const { hasRole } = usePermissions();
-const { totalItems } = useCart();
-
-const esCliente = computed(() => hasRole('cliente'));
 const search = ref(props.filtros.search ?? '');
 const categoriaId = ref(props.filtros.categoria_id ?? 'all');
 const marcaId = ref(props.filtros.marca_id ?? 'all');
@@ -170,11 +161,6 @@ function changeCategory(value: string) {
     applyFilters();
 }
 
-function changeGender(value: 'masculino' | 'femenino') {
-    genero.value = genero.value === value ? 'all' : value;
-    applyFilters();
-}
-
 function removeFilter(key: string) {
     if (key === 'search') {
         search.value = '';
@@ -233,7 +219,7 @@ function clearFilters() {
             class="pointer-events-none absolute right-5 bottom-64 size-24 -rotate-6 text-fuchsia-400/15 sm:size-36"
             :stroke-width="1.2"
         />
-        <StorefrontHeader v-if="!esCliente" :initial-search="search">
+        <StorefrontHeader :initial-search="search">
             <template #catalog-actions>
                 <div class="flex shrink-0 items-center gap-2">
                     <Button
@@ -269,154 +255,6 @@ function clearFilters() {
                 </div>
             </template>
         </StorefrontHeader>
-        <header
-            v-else
-            class="sticky top-0 z-40 border-b border-pink-100/70 bg-white/90 shadow-sm backdrop-blur-xl"
-        >
-            <div
-                class="relative mx-auto flex min-h-20 max-w-[88rem] items-center justify-between gap-5 px-4 py-3 sm:px-6"
-            >
-                <Link
-                    :href="catalogo()"
-                    class="flex shrink-0 items-center gap-2.5"
-                >
-                    <span
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-purple-500 text-white shadow-lg shadow-pink-200"
-                    >
-                        <Store class="h-5 w-5" />
-                    </span>
-                    <span class="text-lg font-extrabold text-pink-600"
-                        >Emma Fashion</span
-                    >
-                </Link>
-
-                <nav
-                    class="hidden items-center gap-4 text-sm font-semibold text-slate-700 xl:flex 2xl:gap-7"
-                >
-                    <Link :href="principal()">Inicio</Link>
-                    <Link :href="catalogo()" class="text-pink-600"
-                        >Catálogo</Link
-                    >
-                    <Link :href="catalogo()">Productos</Link>
-                    <a href="/#nosotros">Nosotros</a>
-                    <a href="/#contacto">Contacto</a>
-                    <button
-                        type="button"
-                        class="transition-colors hover:text-pink-600"
-                        :class="genero === 'masculino' ? 'text-pink-600' : ''"
-                        @click="changeGender('masculino')"
-                    >
-                        Hombres
-                    </button>
-                    <button
-                        type="button"
-                        class="transition-colors hover:text-pink-600"
-                        :class="genero === 'femenino' ? 'text-pink-600' : ''"
-                        @click="changeGender('femenino')"
-                    >
-                        Mujeres
-                    </button>
-                    <a
-                        href="https://wa.me/59174828621"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="rounded-xl bg-emerald-500 px-4 py-2.5 text-white shadow-md shadow-emerald-200"
-                        >WhatsApp</a
-                    >
-                </nav>
-
-                <div class="flex shrink-0 items-center gap-3">
-                    <Link
-                        :href="perfil()"
-                        class="group hidden h-11 items-center gap-2 rounded-2xl border border-pink-200 bg-gradient-to-r from-pink-50 to-fuchsia-50 px-3 shadow-sm transition-all hover:border-pink-400 hover:shadow-md sm:flex"
-                        aria-label="Mi cuenta"
-                    >
-                        <span
-                            class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-fuchsia-600 text-white shadow-md shadow-pink-200 transition-transform group-hover:scale-105"
-                        >
-                            <UserRound class="h-5 w-5" />
-                        </span>
-                        <span class="text-sm font-bold text-slate-800">
-                            Mi cuenta
-                        </span>
-                    </Link>
-                    <Link
-                        :href="perfil()"
-                        class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-fuchsia-600 text-white shadow-md shadow-pink-200 sm:hidden"
-                        aria-label="Mi cuenta"
-                    >
-                        <UserRound class="h-5 w-5" />
-                    </Link>
-                    <Link
-                        :href="carrito()"
-                        class="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-pink-600 shadow-md ring-1 ring-pink-100"
-                        aria-label="Mi carrito"
-                    >
-                        <ShoppingBag class="h-5 w-5" />
-                        <span
-                            class="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-pink-500 px-1 text-[10px] font-bold text-white"
-                            >{{ totalItems }}</span
-                        >
-                    </Link>
-                    <Link
-                        :href="logout()"
-                        method="post"
-                        as="button"
-                        class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-rose-500 shadow-md ring-1 ring-pink-100 transition-colors hover:bg-rose-50"
-                        aria-label="Cerrar sesión"
-                    >
-                        <LogOut class="h-5 w-5" />
-                    </Link>
-                </div>
-            </div>
-            <nav
-                class="flex items-center gap-2 overflow-x-auto border-t border-pink-100 px-4 py-2 text-xs font-semibold text-slate-700 xl:hidden"
-                aria-label="Navegación del catálogo"
-            >
-                <Link
-                    :href="principal()"
-                    class="shrink-0 rounded-full bg-white px-3 py-2"
-                >
-                    Inicio
-                </Link>
-                <Link
-                    :href="catalogo()"
-                    class="shrink-0 rounded-full bg-pink-100 px-3 py-2 text-pink-700"
-                >
-                    Catálogo
-                </Link>
-                <button
-                    type="button"
-                    class="shrink-0 rounded-full px-3 py-2"
-                    :class="
-                        genero === 'masculino'
-                            ? 'bg-pink-500 text-white'
-                            : 'bg-white'
-                    "
-                    @click="changeGender('masculino')"
-                >
-                    Hombres
-                </button>
-                <button
-                    type="button"
-                    class="shrink-0 rounded-full px-3 py-2"
-                    :class="
-                        genero === 'femenino'
-                            ? 'bg-pink-500 text-white'
-                            : 'bg-white'
-                    "
-                    @click="changeGender('femenino')"
-                >
-                    Mujeres
-                </button>
-                <a
-                    href="/#contacto"
-                    class="shrink-0 rounded-full bg-white px-3 py-2"
-                >
-                    Contacto
-                </a>
-            </nav>
-        </header>
 
         <main
             class="relative z-10 mx-auto min-h-screen max-w-[92rem] px-3 py-3 sm:px-6 sm:py-4"
@@ -500,42 +338,6 @@ function clearFilters() {
                 </div>
 
                 <div class="min-w-0">
-                    <div
-                        v-if="esCliente"
-                        class="mb-3 flex flex-wrap items-center justify-end gap-2"
-                    >
-                        <Button
-                            type="button"
-                            variant="outline"
-                            class="h-10 rounded-2xl border-pink-200 bg-white px-4 text-xs font-semibold shadow-sm"
-                            :class="
-                                showFavorites
-                                    ? 'border-pink-500 bg-pink-50 text-pink-600'
-                                    : 'text-slate-600'
-                            "
-                            @click="showFavorites = !showFavorites"
-                        >
-                            <Heart
-                                class="h-4 w-4"
-                                :fill="showFavorites ? 'currentColor' : 'none'"
-                            />
-                            Favoritos
-                            <span
-                                class="rounded-full bg-pink-100 px-2 py-0.5 text-pink-600"
-                                >{{ favorites.length }}</span
-                            >
-                        </Button>
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            class="h-10 rounded-2xl border border-white/70 bg-white/80 px-4 text-xs font-semibold text-slate-500 shadow-sm hover:text-rose-500"
-                            @click="clearFilters"
-                        >
-                            <X class="h-3.5 w-3.5" />
-                            Limpiar
-                        </Button>
-                    </div>
-
                     <!-- ===================== ACTIVE FILTERS ===================== -->
                     <div
                         v-if="activeFilterChips.length > 0"
@@ -610,6 +412,7 @@ function clearFilters() {
             </div>
         </main>
 
+        <StorefrontFooter />
     </div>
 </template>
 

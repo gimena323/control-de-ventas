@@ -61,8 +61,10 @@ class ClientesController extends Controller
         $validated['ci_nit'] = trim($validated['ci_nit']);
         $validated['telefono'] = trim($validated['telefono']);
 
-        if (! empty($validated['apellido'])) {
-            $validated['apellido'] = trim($validated['apellido']);
+        if ($request->exists('apellido')) {
+            $validated['apellido'] = filled($validated['apellido'] ?? null)
+                ? trim($validated['apellido'])
+                : null;
         }
 
         $validated['registrado_por_user_id'] = $request->user()->id;
@@ -89,8 +91,10 @@ class ClientesController extends Controller
         $validated['ci_nit'] = trim($validated['ci_nit']);
         $validated['telefono'] = trim($validated['telefono']);
 
-        if (! empty($validated['apellido'])) {
-            $validated['apellido'] = trim($validated['apellido']);
+        if ($request->exists('apellido')) {
+            $validated['apellido'] = filled($validated['apellido'] ?? null)
+                ? trim($validated['apellido'])
+                : null;
         }
 
         $cliente->update($validated);

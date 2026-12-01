@@ -6,6 +6,7 @@ use App\Enums\Permission as PermissionEnum;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -31,15 +32,57 @@ class User extends Authenticatable
         ];
     }
 
-    public function getNameAttribute(?string $value): string
+    /**
+     * Normaliza nombres y apellidos de usuario a mayúsculas sin afectar valores vacíos.
+     */
+    private static function normalizeUpper(?string $value): ?string
     {
-        if ($value) {
-            return $value;
+        if ($value === null) {
+            return null;
         }
 
-        $parts = array_filter([$this->nombres, $this->apellido_paterno, $this->apellido_materno]);
+        $trimmed = trim($value);
 
-        return implode(' ', $parts) ?: 'Sin nombre';
+        return $trimmed === '' ? null : mb_strtoupper($trimmed, 'UTF-8');
+    }
+
+    protected function name(): Attribute
+    {
+        return Attribute::make(
+            get: function (?string $value): string {
+                if ($value) {
+                    return mb_strtoupper($value, 'UTF-8');
+                }
+
+                $parts = array_filter([$this->nombres, $this->apellido_paterno, $this->apellido_materno]);
+
+                return $parts !== []
+                    ? mb_strtoupper(implode(' ', $parts), 'UTF-8')
+                    : 'Sin nombre';
+            },
+            set: fn (?string $value): ?string => self::normalizeUpper($value),
+        );
+    }
+
+    protected function nombres(): Attribute
+    {
+        return Attribute::make(
+            set: fn (?string $value): ?string => self::normalizeUpper($value),
+        );
+    }
+
+    protected function apellidoPaterno(): Attribute
+    {
+        return Attribute::make(
+            set: fn (?string $value): ?string => self::normalizeUpper($value),
+        );
+    }
+
+    protected function apellidoMaterno(): Attribute
+    {
+        return Attribute::make(
+            set: fn (?string $value): ?string => self::normalizeUpper($value),
+        );
     }
 
     public function isActivo(): bool

@@ -68,7 +68,7 @@ defineOptions({
                 {{ titulo }}
             </div>
             <iframe
-                :src="`${pdfUrl}#view=FitH`"
+                :src="`${pdfUrl}#view=FitH&navpanes=0`"
                 :title="titulo"
                 class="h-[calc(100%-3rem)] w-full bg-slate-800"
             />

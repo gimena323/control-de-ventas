@@ -15,18 +15,18 @@ import type { TwoFactorConfigContent } from '@/types';
 const authConfigContent = computed<TwoFactorConfigContent>(() => {
     if (showRecoveryInput.value) {
         return {
-            title: 'Recovery code',
+            title: 'Código de recuperación',
             description:
-                'Please confirm access to your account by entering one of your emergency recovery codes.',
-            buttonText: 'login using an authentication code',
+                'Por favor confirma el acceso a tu cuenta ingresando uno de tus códigos de recuperación de emergencia.',
+            buttonText: 'iniciar sesión con un código de autenticación',
         };
     }
 
     return {
-        title: 'Authentication code',
+        title: 'Código de autenticación',
         description:
-            'Enter the authentication code provided by your authenticator application.',
-        buttonText: 'login using a recovery code',
+            'Ingresa el código de autenticación generado por tu aplicación de autenticación.',
+        buttonText: 'iniciar sesión con un código de recuperación',
     };
 });
 
@@ -49,7 +49,7 @@ const code = ref<string>('');
 </script>
 
 <template>
-    <Head title="Two-factor authentication" />
+    <Head title="Autenticación en dos pasos" />
 
     <div class="space-y-6">
         <template v-if="!showRecoveryInput">
@@ -77,20 +77,24 @@ const code = ref<string>('');
                                     v-for="index in 6"
                                     :key="index"
                                     :index="index - 1"
+                                    class="border-pink-300/50 bg-[#641957] text-white"
                                 />
                             </InputOTPGroup>
                         </InputOTP>
                     </div>
                     <InputError :message="errors.code" />
                 </div>
-                <Button type="submit" class="w-full" :disabled="processing"
-                    >Continue</Button
+                <Button
+                    type="submit"
+                    class="h-11 w-full rounded-full bg-gradient-to-r from-rose-500 via-fuchsia-500 to-violet-500 font-semibold text-white shadow-lg shadow-pink-500/30 hover:from-rose-600 hover:to-violet-600"
+                    :disabled="processing"
+                    >Continuar</Button
                 >
-                <div class="text-center text-sm text-muted-foreground">
-                    <span>or you can </span>
+                <div class="text-center text-sm text-pink-100/80">
+                    <span>o puedes </span>
                     <button
                         type="button"
-                        class="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+                        class="font-medium text-white underline decoration-pink-300 underline-offset-4 transition-colors duration-300 ease-out hover:text-pink-200"
                         @click="() => toggleRecoveryMode(clearErrors)"
                     >
                         {{ authConfigContent.buttonText }}
@@ -109,20 +113,24 @@ const code = ref<string>('');
                 <Input
                     name="recovery_code"
                     type="text"
-                    placeholder="Enter recovery code"
+                    placeholder="Ingresa el código de recuperación"
+                    class="h-11 rounded-full border-pink-300/50 bg-[#641957] text-white placeholder:text-pink-200/70"
                     :autofocus="showRecoveryInput"
                     required
                 />
                 <InputError :message="errors.recovery_code" />
-                <Button type="submit" class="w-full" :disabled="processing"
-                    >Continue</Button
+                <Button
+                    type="submit"
+                    class="h-11 w-full rounded-full bg-gradient-to-r from-rose-500 via-fuchsia-500 to-violet-500 font-semibold text-white shadow-lg shadow-pink-500/30 hover:from-rose-600 hover:to-violet-600"
+                    :disabled="processing"
+                    >Continuar</Button
                 >
 
-                <div class="text-center text-sm text-muted-foreground">
-                    <span>or you can </span>
+                <div class="text-center text-sm text-pink-100/80">
+                    <span>o puedes </span>
                     <button
                         type="button"
-                        class="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+                        class="font-medium text-white underline decoration-pink-300 underline-offset-4 transition-colors duration-300 ease-out hover:text-pink-200"
                         @click="() => toggleRecoveryMode(clearErrors)"
                     >
                         {{ authConfigContent.buttonText }}

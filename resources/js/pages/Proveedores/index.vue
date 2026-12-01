@@ -397,6 +397,8 @@ function submitDelete() {
                                 v-model="form.nombre"
                                 placeholder="Nombre completo del proveedor (máximo 60 caracteres)"
                                 maxlength="60"
+                                class="uppercase"
+                                @input="form.nombre = form.nombre.toUpperCase()"
                             />
                         </div>
                         <InputError :message="form.errors.nombre" />

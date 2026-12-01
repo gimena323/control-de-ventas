@@ -208,7 +208,7 @@ test('la vendedora puede registrar un cliente nuevo dentro de la venta', functio
 
     $cliente = Cliente::where('ci_nit', 'CI-90210')->sole();
 
-    expect($cliente->nombre)->toBe('María López Vargas')
+    expect($cliente->nombre)->toBe('MARÍA LÓPEZ VARGAS')
         ->and($cliente->apellido)->toBeNull()
         ->and($cliente->estado)->toBe('activo')
         ->and(Venta::sole()->cliente_id)->toBe($cliente->id)

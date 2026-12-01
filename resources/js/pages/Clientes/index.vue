@@ -79,6 +79,7 @@ const createForm = useForm({
 
 const editForm = useForm({
     nombre: '',
+    apellido: null as string | null,
     ci_nit: '',
     telefono: '',
     direccion: '',
@@ -112,9 +113,17 @@ function openShowPage(cliente: Cliente) {
     router.visit(show(cliente.id).url);
 }
 
+function getClientFullName(cliente: {
+    nombre: string;
+    apellido?: string | null;
+}): string {
+    return [cliente.nombre, cliente.apellido].filter(Boolean).join(' ');
+}
+
 function openEditDialog(cliente: Cliente) {
     editingCliente.value = cliente;
-    editForm.nombre = cliente.nombre;
+    editForm.nombre = getClientFullName(cliente);
+    editForm.apellido = null;
     editForm.ci_nit = cliente.ci_nit;
     editForm.telefono = cliente.telefono ?? '';
     editForm.direccion = cliente.direccion ?? '';
@@ -243,7 +252,7 @@ return;
                                 </div>
                                 <div>
                                     <p class="font-medium">
-                                        {{ cliente.nombre }}
+                                        {{ getClientFullName(cliente) }}
                                     </p>
                                     <p
                                         v-if="cliente.email"
@@ -425,6 +434,8 @@ return;
                                 v-model="form.nombre"
                                 placeholder="Nombre completo del cliente"
                                 maxlength="160"
+                                class="uppercase"
+                                @input="form.nombre = form.nombre.toUpperCase()"
                             />
                         </div>
                         <InputError :message="form.errors.nombre" />
@@ -495,7 +506,10 @@ return;
                 <DialogTitle>Cambiar estado del cliente</DialogTitle>
                 <DialogDescription>
                     ¿Deseas marcar a
-                    <strong>{{ clienteToToggle?.nombre }}</strong> como
+                    <strong>{{
+                        clienteToToggle ? getClientFullName(clienteToToggle) : ''
+                    }}</strong>
+                    como
                     {{
                         clienteToToggle?.estado === 'activo'
                             ? 'inactivo'

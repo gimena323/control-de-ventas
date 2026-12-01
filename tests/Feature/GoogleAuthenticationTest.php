@@ -58,8 +58,8 @@ test('google crea una clienta verificada e inicia sesión', function () {
 
     $cliente = Cliente::query()->where('user_id', $user->id)->firstOrFail();
 
-    expect($cliente->nombre)->toBe('María')
-        ->and($cliente->apellido)->toBe('Cliente')
+    expect($cliente->nombre)->toBe('MARÍA')
+        ->and($cliente->apellido)->toBe('CLIENTE')
         ->and($cliente->email)->toBe('maria@gmail.com');
 });
 
@@ -99,7 +99,7 @@ test('google vincula la ficha manual sin reemplazar sus datos comerciales', func
         ->assertRedirect(route('catalogo'));
 
     expect($cliente->fresh()->user_id)->toBe($user->id)
-        ->and($cliente->fresh()->nombre)->toBe('María Manual')
+        ->and($cliente->fresh()->nombre)->toBe('MARÍA MANUAL')
         ->and($cliente->fresh()->ci_nit)->toBe('1234567')
         ->and($cliente->fresh()->telefono)->toBe('70000000');
 });

@@ -26,7 +26,7 @@ defineProps<{
 
     <div
         v-if="status"
-        class="mb-4 text-center text-sm font-medium text-green-600"
+        class="mb-4 rounded-xl border border-emerald-400/40 bg-emerald-500/20 px-4 py-3 text-center text-sm font-medium text-emerald-200"
     >
         {{ status }}
     </div>
@@ -34,7 +34,9 @@ defineProps<{
     <div class="space-y-6">
         <Form v-bind="email.form()" v-slot="{ errors, processing }">
             <div class="grid gap-2">
-                <Label for="email">Correo electrónico</Label>
+                <Label for="email" class="text-sm font-semibold text-pink-50"
+                    >Correo electrónico</Label
+                >
                 <Input
                     id="email"
                     type="email"
@@ -42,13 +44,14 @@ defineProps<{
                     autocomplete="off"
                     autofocus
                     placeholder="correo@ejemplo.com"
+                    class="h-11 rounded-full border-pink-300/50 bg-[#641957] text-white placeholder:text-pink-200/70 focus:border-fuchsia-300 focus:ring-fuchsia-300/30"
                 />
                 <InputError :message="errors.email" />
             </div>
 
             <div class="my-6 flex items-center justify-start">
                 <Button
-                    class="w-full"
+                    class="h-11 w-full rounded-full bg-gradient-to-r from-rose-500 via-fuchsia-500 to-violet-500 font-semibold text-white shadow-lg shadow-pink-500/30 hover:from-rose-600 hover:to-violet-600"
                     :disabled="processing"
                     data-test="email-password-reset-link-button"
                 >
@@ -58,9 +61,13 @@ defineProps<{
             </div>
         </Form>
 
-        <div class="space-x-1 text-center text-sm text-muted-foreground">
+        <div class="space-x-1 text-center text-sm text-pink-100/80">
             <span>O regresa a</span>
-            <TextLink :href="login()">iniciar sesión</TextLink>
+            <TextLink
+                :href="login()"
+                class="font-medium text-white decoration-pink-300 hover:text-pink-200"
+                >iniciar sesión</TextLink
+            >
         </div>
     </div>
 </template>

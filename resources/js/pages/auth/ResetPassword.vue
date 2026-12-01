@@ -11,8 +11,8 @@ import { update } from '@/routes/password';
 
 defineOptions({
     layout: {
-        title: 'Reset password',
-        description: 'Please enter your new password below',
+        title: 'Restablecer contraseña',
+        description: 'Ingresa tu nueva contraseña a continuación',
     },
 });
 
@@ -25,7 +25,7 @@ const inputEmail = ref(props.email);
 </script>
 
 <template>
-    <Head title="Reset password" />
+    <Head title="Restablecer contraseña" />
 
     <Form
         v-bind="update.form()"
@@ -35,52 +35,61 @@ const inputEmail = ref(props.email);
     >
         <div class="grid gap-6">
             <div class="grid gap-2">
-                <Label for="email">Email</Label>
+                <Label for="email" class="text-sm font-semibold text-pink-50"
+                    >Correo electrónico</Label
+                >
                 <Input
                     id="email"
                     type="email"
                     name="email"
                     autocomplete="email"
                     v-model="inputEmail"
-                    class="mt-1 block w-full"
+                    class="mt-1 block h-11 w-full rounded-full border-pink-300/50 bg-[#641957] text-white placeholder:text-pink-200/70"
                     readonly
                 />
                 <InputError :message="errors.email" class="mt-2" />
             </div>
 
             <div class="grid gap-2">
-                <Label for="password">Password</Label>
+                <Label for="password" class="text-sm font-semibold text-pink-50"
+                    >Contraseña</Label
+                >
                 <PasswordInput
                     id="password"
                     name="password"
                     autocomplete="new-password"
-                    class="mt-1 block w-full"
+                    class="mt-1 block h-11 w-full rounded-full border-pink-300/50 bg-[#641957] text-white placeholder:text-pink-200/70"
                     autofocus
-                    placeholder="Password"
+                    placeholder="Nueva contraseña"
                 />
                 <InputError :message="errors.password" />
             </div>
 
             <div class="grid gap-2">
-                <Label for="password_confirmation"> Confirm password </Label>
+                <Label
+                    for="password_confirmation"
+                    class="text-sm font-semibold text-pink-50"
+                >
+                    Confirmar contraseña
+                </Label>
                 <PasswordInput
                     id="password_confirmation"
                     name="password_confirmation"
                     autocomplete="new-password"
-                    class="mt-1 block w-full"
-                    placeholder="Confirm password"
+                    class="mt-1 block h-11 w-full rounded-full border-pink-300/50 bg-[#641957] text-white placeholder:text-pink-200/70"
+                    placeholder="Confirmar contraseña"
                 />
                 <InputError :message="errors.password_confirmation" />
             </div>
 
             <Button
                 type="submit"
-                class="mt-4 w-full"
+                class="mt-4 h-11 w-full rounded-full bg-gradient-to-r from-rose-500 via-fuchsia-500 to-violet-500 font-semibold text-white shadow-lg shadow-pink-500/30 hover:from-rose-600 hover:to-violet-600"
                 :disabled="processing"
                 data-test="reset-password-button"
             >
                 <Spinner v-if="processing" />
-                Reset password
+                Restablecer contraseña
             </Button>
         </div>
     </Form>

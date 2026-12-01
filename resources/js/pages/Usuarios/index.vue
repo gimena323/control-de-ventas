@@ -420,6 +420,10 @@ function userRoleBadge(roleName: string): string {
                                     id="nombres"
                                     v-model="form.nombres"
                                     placeholder="Nombre(s)"
+                                    class="uppercase"
+                                    @input="
+                                        form.nombres = form.nombres.toUpperCase()
+                                    "
                                 />
                                 <InputError :message="form.errors.nombres" />
                             </div>
@@ -431,6 +435,11 @@ function userRoleBadge(roleName: string): string {
                                     id="apellido_paterno"
                                     v-model="form.apellido_paterno"
                                     placeholder="Apellido paterno"
+                                    class="uppercase"
+                                    @input="
+                                        form.apellido_paterno =
+                                            form.apellido_paterno.toUpperCase()
+                                    "
                                 />
                                 <InputError
                                     :message="form.errors.apellido_paterno"
@@ -444,6 +453,11 @@ function userRoleBadge(roleName: string): string {
                                     id="apellido_materno"
                                     v-model="form.apellido_materno"
                                     placeholder="Apellido materno"
+                                    class="uppercase"
+                                    @input="
+                                        form.apellido_materno =
+                                            form.apellido_materno.toUpperCase()
+                                    "
                                 />
                                 <InputError
                                     :message="form.errors.apellido_materno"

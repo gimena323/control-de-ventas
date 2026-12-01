@@ -321,7 +321,7 @@ const filteredClientes = computed(() => {
     return props.clientes
         .filter(
             (cliente) =>
-                cliente.nombre.toLowerCase().includes(searchTerm) ||
+                getClientFullName(cliente).toLowerCase().includes(searchTerm) ||
                 cliente.ci_nit?.toLowerCase().includes(searchTerm),
         )
         .slice(0, 6);
@@ -482,9 +482,10 @@ function openEditVenta(venta: Venta) {
 
     if (venta.cliente?.id) {
         selectedClienteId.value = String(venta.cliente.id);
+        const fullName = getClientFullName(venta.cliente);
         clientSearch.value = venta.cliente.ci_nit
-            ? `${venta.cliente.nombre} — ${venta.cliente.ci_nit}`
-            : getClientFullName(venta.cliente);
+            ? `${fullName} — ${venta.cliente.ci_nit}`
+            : fullName;
     } else {
         selectedClienteId.value = '0';
         clientSearch.value = 'Cliente General';
@@ -510,9 +511,10 @@ function openEditVenta(venta: Venta) {
 
 function selectClient(cliente: Cliente) {
     selectedClienteId.value = String(cliente.id);
+    const fullName = getClientFullName(cliente);
     clientSearch.value = cliente.ci_nit
-        ? `${cliente.nombre} — ${cliente.ci_nit}`
-        : cliente.nombre;
+        ? `${fullName} — ${cliente.ci_nit}`
+        : fullName;
     registeringClient.value = false;
 }
 
@@ -1418,7 +1420,7 @@ async function printComprobante(): Promise<void> {
                             @click="selectClient(cliente)"
                         >
                             <span class="font-medium">{{
-                                cliente.nombre
+                                getClientFullName(cliente)
                             }}</span>
                             <span
                                 v-if="cliente.ci_nit"
@@ -1457,6 +1459,8 @@ async function printComprobante(): Promise<void> {
                             id="new_client_name"
                             v-model="newClient.nombre"
                             placeholder="Nombre completo del cliente"
+                            class="uppercase"
+                            @input="newClient.nombre = newClient.nombre.toUpperCase()"
                         />
                     </div>
                     <div class="grid gap-2">

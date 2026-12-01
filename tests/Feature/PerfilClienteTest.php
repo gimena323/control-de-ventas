@@ -32,7 +32,7 @@ test('el cliente puede actualizar su cuenta y sus datos comerciales', function (
 
     expect($user->fresh()->telefono)->toBe('76543210')
         ->and($cliente)->not->toBeNull()
-        ->and($cliente->nombre)->toBe('Gimena Quinaya Colque')
+        ->and($cliente->nombre)->toBe('GIMENA QUINAYA COLQUE')
         ->and($cliente->ci_nit)->toBe('CI-123456')
         ->and($cliente->direccion)->toBe('Eterazama, Cochabamba')
         ->and($cliente->estado)->toBe('activo');
