@@ -66,3 +66,35 @@ test('la página principal entrega las imágenes ordenadas de cada producto reci
                 asset('storage/productos/espalda.jpg'),
             ]));
 });
+
+test('la página principal muestra todos los productos disponibles sin limitarse a ocho', function () {
+    $categoria = Categoria::create(['nombre' => 'Poleras']);
+    $marca = Marca::create(['nombre' => 'Galaxy']);
+    $talla = Talla::firstOrCreate(['nombre' => 'M']);
+    $color = Color::firstOrCreate(['codigo_hex' => '#111111'], ['nombre' => 'Negro']);
+
+    foreach (range(1, 10) as $index) {
+        $producto = Producto::create([
+            'categoria_id' => $categoria->id,
+            'marca_id' => $marca->id,
+            'talla_id' => $talla->id,
+            'color_id' => $color->id,
+            'nombre' => "Polera {$index}",
+            'precio_venta' => 100,
+            'estado' => 'activo',
+            'genero' => 'masculino',
+        ]);
+
+        Inventario::create([
+            'producto_id' => $producto->id,
+            'stock_actual' => 5,
+            'disponible' => true,
+        ]);
+    }
+
+    $this->get('/')
+        ->assertSuccessful()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('Welcome')
+            ->has('productosRecientes', 10));
+});

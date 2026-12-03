@@ -70,9 +70,8 @@ class WelcomeController extends Controller
             'imagenes:id,producto_id,ruta,orden',
         ])
             ->where('estado', 'activo')
-            ->whereHas('inventario', fn ($query) => $query->where('disponible', true))
+            ->whereHas('inventario', fn ($query) => $query->where('disponible', true)->where('stock_actual', '>', 0))
             ->latest()
-            ->take(8)
             ->get()
             ->map(fn ($p) => [
                 'id' => $p->id,

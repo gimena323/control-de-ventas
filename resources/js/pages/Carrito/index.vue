@@ -30,6 +30,7 @@ const localError = ref<string | null>(null);
 const comprobante = ref<File | null>(null);
 const comprobantePreview = ref<string | null>(null);
 const comprobanteError = ref<string | null>(null);
+const comprobanteBox = ref<HTMLElement | null>(null);
 const checkoutError = computed(
     () =>
         (page.props.errors as Record<string, string> | undefined)?.pedido ??
@@ -122,8 +123,13 @@ function registrarSolicitud(
     if ((canal === 'qr' || canal === 'transferencia') && !comprobante.value) {
         comprobanteError.value =
             canal === 'qr'
-                ? 'Sube el comprobante de tu pago por QR antes de continuar.'
-                : 'Sube el comprobante de tu transferencia antes de continuar.';
+                ? 'Primero adjunta la captura o comprobante de tu pago por QR y vuelve a presionar "Pagar por QR".'
+                : 'Primero adjunta el comprobante de tu transferencia y vuelve a presionar "Pagar por transferencia".';
+
+        comprobanteBox.value?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center',
+        });
 
         return;
     }
@@ -371,6 +377,7 @@ function registrarSolicitud(
 
                 <!-- Pago por QR -->
                 <div
+                    ref="comprobanteBox"
                     class="rounded-xl border border-purple-100/60 bg-white/70 p-6 backdrop-blur-sm"
                 >
                     <div
@@ -471,7 +478,7 @@ function registrarSolicitud(
                             </button>
                             <button
                                 @click="registrarSolicitud('qr')"
-                                :disabled="isProcessing || !comprobante"
+                                :disabled="isProcessing"
                                 class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-slate-800 to-slate-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-slate-300/60 transition-all hover:scale-[1.02] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
                             >
                                 <QrCode class="h-4 w-4" />
@@ -483,7 +490,7 @@ function registrarSolicitud(
                             </button>
                             <button
                                 @click="registrarSolicitud('transferencia')"
-                                :disabled="isProcessing || !comprobante"
+                                :disabled="isProcessing"
                                 class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-500 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-200/60 transition-all hover:scale-[1.02] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
                             >
                                 <Upload class="h-4 w-4" />

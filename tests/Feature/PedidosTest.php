@@ -552,7 +552,10 @@ test('el endpoint de notificaciones devuelve el conteo y la ultima solicitud pen
         ->assertJson([
             'count' => 1,
             'latest_id' => $pedido->id,
-        ]);
+        ])
+        ->assertJsonPath('latest.id', $pedido->id)
+        ->assertJsonPath('latest.numero', $pedido->numero)
+        ->assertJsonCount(1, 'solicitudes');
 });
 
 function vendedoraUser(): User

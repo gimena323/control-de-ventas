@@ -80,11 +80,14 @@ class VentasController extends Controller
 
     public function solicitudesPendientes(): JsonResponse
     {
-        $query = Pedido::query()->where('estado', Pedido::ESTADO_PENDIENTE);
+        $solicitudes = $this->solicitudesPendientesList();
+        $latest = $solicitudes->sortByDesc('id')->first();
 
         return response()->json([
-            'count' => (clone $query)->count(),
-            'latest_id' => (int) ((clone $query)->max('id') ?? 0),
+            'count' => $solicitudes->count(),
+            'latest_id' => (int) ($latest['id'] ?? 0),
+            'latest' => $latest,
+            'solicitudes' => $solicitudes,
         ]);
     }
 
@@ -428,6 +431,7 @@ class VentasController extends Controller
             ->with(['user:id,name,nombres,apellido_paterno,apellido_materno,email,telefono', 'detalles'])
             ->where('estado', Pedido::ESTADO_PENDIENTE)
             ->latest('created_at')
+            ->latest('id')
             ->get()
             ->map(fn (Pedido $pedido): array => $this->formatSolicitud($pedido))
             ->values();
